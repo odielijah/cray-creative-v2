@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import ParallaxImage from "@/app/(marketing)/components/shared/parallax-image";
 
 // Placeholder products — swap names/images for real merch.
@@ -41,7 +43,11 @@ type ProductCardProps = {
 const ProductCard = ({ name, src, number, className }: ProductCardProps) => {
   return (
     <article className={`group ${className}`}>
-      <div className="relative aspect-4/5 overflow-hidden bg-foreground/5">
+      {/* The shop isn't open yet, so every product leads to Coming Soon */}
+      <Link
+        href="/coming-soon"
+        className="relative block aspect-4/5 overflow-hidden bg-foreground/5"
+      >
         {/* Drifts slowly inside its frame as the page scrolls */}
         <ParallaxImage
           src={src}
@@ -49,7 +55,7 @@ const ProductCard = ({ name, src, number, className }: ProductCardProps) => {
           sizes="(min-width: 1024px) 33vw, 50vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-      </div>
+      </Link>
       <div className="mt-2 flex justify-between gap-4 text-sm md:text-base">
         <span>{name}</span>
         {/* 1 → "01", 2 → "02", ... */}

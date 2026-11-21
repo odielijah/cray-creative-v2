@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ParallaxImage from "@/app/(marketing)/components/shared/parallax-image";
 import { ChevronsDown, ChevronDown } from "lucide-react";
 import Link from "next/link";
@@ -16,6 +17,7 @@ const categories = [
 const Work = () => {
   const [openDropdown, setOpenDropdown] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All Work");
+  const reduceMotion = useReducedMotion();
 
   const filteredContent =
     activeCategory === "All Work"
@@ -42,7 +44,7 @@ const Work = () => {
       <h2 className="text-3xl font-bold">2020 - Present</h2>
       <div className="bg-black/10 h-px my-5" />
 
-      <div className="grid grid-cols-2 gap-6 justify-center mb-10 md:mb-15 text-base md:text-lg">
+      <div className="grid grid-cols-2 gap-x-6 justify-center mb-10 md:mb-15 text-base md:text-lg">
         <div>
           <button
             className="flex items-center gap-4 cursor-pointer"
@@ -60,76 +62,114 @@ const Work = () => {
         <div>
           <button
             className="flex items-center gap-4 cursor-pointer"
+            aria-expanded={openDropdown}
             onClick={() => setOpenDropdown((prev) => !prev)}
           >
             Categories
-            <ChevronDown className="w-5 h-5 mt-1" strokeWidth={1.5} />
+            {/* Flips to point up while the list is open */}
+            <ChevronDown
+              className={`w-5 h-5 mt-1 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+                openDropdown ? "rotate-180" : ""
+              }`}
+              strokeWidth={1.5}
+            />
           </button>
         </div>
 
-        {openDropdown && (
-          // Full width on mobile, right-hand column from md up
-          <div className="font-heading col-span-2 py-5 text-4xl max-w-150 md:col-span-1 md:col-start-2 md:text-6xl">
-            {categories.map((category, index) => (
-              <span key={category}>
-                <button
-                  className={`cursor-pointer ${
-                    activeCategory === category
-                      ? "underline"
-                      : "text-foreground/20"
-                  }`}
-                  onClick={() => {
-                    setActiveCategory(category);
-                  }}
-                >
-                  {category}
-                </button>
-                {index < categories.length - 1 && (
-                  <span
-                    className={
-                      activeCategory === category
-                        ? "text-foreground"
-                        : "text-foreground/20"
-                    }
-                  >
-                    ,{" "}
+        {/* AnimatePresence lets the list animate out before it is removed */}
+        <AnimatePresence initial={false}>
+          {openDropdown && (
+            // Slides open by growing from zero height, and fades in.
+            // Full width on mobile, right-hand column from md up.
+            <motion.div
+              className="col-span-2 max-w-150 overflow-hidden md:col-span-1 md:col-start-2"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.45,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              {/* The spacing lives in here (not on the grid) so it collapses
+                  with the list instead of jumping at the end */}
+              <div className="font-heading pt-11 pb-5 text-4xl md:text-6xl">
+                {categories.map((category, index) => (
+                  <span key={category}>
+                    <button
+                      className={`cursor-pointer transition-colors duration-300 motion-reduce:transition-none ${
+                        activeCategory === category
+                          ? "underline"
+                          : "text-foreground/20"
+                      }`}
+                      onClick={() => {
+                        setActiveCategory(category);
+                      }}
+                    >
+                      {category}
+                    </button>
+                    {index < categories.length - 1 && (
+                      <span
+                        className={`transition-colors duration-300 motion-reduce:transition-none ${
+                          activeCategory === category
+                            ? "text-foreground"
+                            : "text-foreground/20"
+                        }`}
+                      >
+                        ,{" "}
+                      </span>
+                    )}
                   </span>
-                )}
-              </span>
-            ))}
-          </div>
-        )}
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <div
         id="work-grid"
         className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-10 md:gap-x-6"
       >
-        {filteredContent.map((item) => (
-          <div key={item.id} className="group">
-            <span className="pb-3 flex justify-start">
-              {String(item.id).padStart(2, "0")}
-            </span>
-
-            <Link
-              href={`/work/${item.id}`}
-              className="group relative block aspect-4/5 overflow-hidden cursor-pointer"
+        {/* Cards are keyed by category so they remount on every switch and
+            slide up into place. initial={false} skips this on first load. */}
+        <AnimatePresence initial={false}>
+          {filteredContent.map((item, index) => (
+            <motion.div
+              key={`${activeCategory}-${item.id}`}
+              className="group"
+              initial={{ opacity: 0, y: reduceMotion ? 0 : 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.6,
+                delay: reduceMotion ? 0 : Math.min(index, 8) * 0.05,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-              <ParallaxImage
-                src={item.src}
-                alt={item.title}
-                sizes="(min-width: 768px) 33vw, 50vw"
-                className="transition-transform duration-500 ease-out group-hover:scale-110"
-              />
-            </Link>
+              <span className="pb-3 flex justify-start">
+                {String(item.id).padStart(2, "0")}
+              </span>
 
-            {/* Title and category stack on mobile, share a line from md up */}
-            <div className="flex flex-col pt-3 text-sm md:flex-row md:items-center md:justify-between md:gap-4 md:text-base">
-              <span>{item.title}</span>
-              <h3 className="text-foreground/50">{item.category}</h3>
-            </div>
-          </div>
-        ))}
+              <Link
+                href={`/work/${item.id}`}
+                className="group relative block aspect-4/5 overflow-hidden cursor-pointer"
+              >
+                <ParallaxImage
+                  src={item.src}
+                  alt={item.title}
+                  sizes="(min-width: 768px) 33vw, 50vw"
+                  className="transition-transform duration-500 ease-out group-hover:scale-110"
+                />
+              </Link>
+
+              {/* Title and category stack on mobile, share a line from md up */}
+              <div className="flex flex-col pt-3 text-sm md:flex-row md:items-center md:justify-between md:gap-4 md:text-base">
+                <span>{item.title}</span>
+                <h3 className="text-foreground/50">{item.category}</h3>
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
     </div>
   );

@@ -20,6 +20,10 @@
 /* Infinite sideways scroll used by MarqueeLink. The track is two identical
    halves, so sliding it left by 50% lands exactly where it started. */
 @theme {
+  /* The widest the site's content ever gets. On screens wider than this the
+     content stops growing and sits centred. Used as the max-w-page class. */
+  --container-page: 3000px;
+
   --animate-marquee: marquee 30s linear infinite;
 
   @keyframes marquee {
@@ -38,6 +42,13 @@ body {
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
   display: none;
+}
+
+/* Hide the normal mouse pointer while the custom cursor dot is running.
+   custom-cursor.tsx adds this class, and only on devices with a mouse. */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
 }
 
 body {
@@ -72,6 +83,47 @@ body {
     @apply transition-opacity hover:opacity-50;
   }
 
+  .footer-cta-text {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    /* Thick line sitting just under the baseline. */
+    background-position: right 0 bottom 0.03em;
+    background-size: 0% 0.1em;
+    /* A halo in the footer's purple cuts the line around descenders
+       (g, y, ...) so it reads as passing behind the letters. */
+    text-shadow:
+      0.03em 0 #9401fc,
+      -0.03em 0 #9401fc,
+      0.06em 0 #9401fc,
+      -0.06em 0 #9401fc,
+      0 0.03em #9401fc,
+      0 -0.03em #9401fc;
+    transition: background-size 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .footer-cta:hover .footer-cta-text,
+  .footer-cta:focus-visible .footer-cta-text {
+    background-position: left 0 bottom 0.03em;
+    background-size: 100% 0.1em;
+  }
+
+  /* Arrow that sits after the last word and scales with the text. */
+  .footer-cta-icon {
+    @apply ml-[0.12em] inline-block size-[0.75em] align-baseline transition-transform duration-500 ease-out;
+  }
+
+  .footer-cta:hover .footer-cta-icon,
+  .footer-cta:focus-visible .footer-cta-icon {
+    transform: translate(0.08em, -0.08em);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-cta-text,
+    .footer-cta-icon {
+      transition: none;
+    }
+  }
+
   /* The wordmark stretches to exactly the width of the small text rows above
      and below it: the screen width minus the footer's side padding (2 x 1.5rem)
      and the rows' 0.25rem right margin, divided by how wide "CRAY CREATIVE" is
@@ -81,7 +133,11 @@ body {
      they shrink along with the text. */
   .footer-wordmark {
     @apply block translate-y-[0.08em] -mt-[0.1em] -mb-[0.05em] whitespace-nowrap text-left font-heading leading-[0.9] tracking-[-0.03em];
-    font-size: calc((100vw - 3.25rem) / var(--wordmark-width-em, 4.26));
+    /* min(...): on very wide screens the footer stops at the page max width. */
+    font-size: calc(
+      (min(100vw, var(--container-page)) - 3.25rem) /
+        var(--wordmark-width-em, 4.26)
+    );
     margin-left: calc(var(--wordmark-left-gap-em, 0) * -1em);
   }
 

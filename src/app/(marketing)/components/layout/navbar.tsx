@@ -125,8 +125,10 @@ export default function Navbar() {
   return (
     <>
       {/* Blended layer: links + hamburger */}
-      <header className="pointer-events-none fixed z-99 flex min-h-14 w-full items-center px-6 py-5 text-white mix-blend-difference">
-        <nav className="flex w-full items-center justify-between">
+      <header className="pointer-events-none fixed z-99 flex min-h-14 w-full items-center py-5 text-white mix-blend-difference">
+        {/* max-w-page keeps the links lined up with the page content on
+            very wide screens */}
+        <nav className="mx-auto flex w-full max-w-page items-center justify-between px-6">
           <div className="flex items-center justify-start gap-[5vw]">
             {/* Invisible spacer so links stay where they were */}
             <div className="invisible w-13" aria-hidden>
@@ -155,10 +157,16 @@ export default function Navbar() {
       </header>
 
       {/* Unblended layer: the real logo */}
-      <div className="pointer-events-none fixed left-6 top-0 z-100 flex min-h-14 items-center py-5">
-        <Link href="/" onClick={closeMenu} className="pointer-events-auto w-13">
-          <Logo className={logoSize} />
-        </Link>
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-100">
+        <div className="mx-auto flex min-h-14 w-full max-w-page items-center px-6 py-5">
+          <Link
+            href="/"
+            onClick={closeMenu}
+            className="pointer-events-auto w-13"
+          >
+            <Logo className={logoSize} />
+          </Link>
+        </div>
       </div>
 
       {/* AnimatePresence lets the menu fade out before it's removed */}

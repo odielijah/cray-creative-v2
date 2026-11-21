@@ -6,7 +6,7 @@ import {
   RiTwitterFill,
   RiLinkedinFill,
 } from "@remixicon/react";
-import { ChevronsUp } from "lucide-react";
+import { ArrowUpRight, ChevronsUp } from "lucide-react";
 
 type FooterLink = { label: string; href: string };
 
@@ -113,68 +113,83 @@ const Footer = () => {
   return (
     <footer
       id="footer"
-      className="footer bg-[#9401fc] text-white px-6 relative flex min-h-dvh flex-col overflow-hidden pt-16 md:pt-28"
+      className="footer bg-[#9401fc] text-white relative flex min-h-dvh flex-col overflow-hidden pt-16 md:pt-28"
     >
-      <div className="grid min-h-50 grid-cols-1 gap-16 text-[12px] md:grid-cols-4 md:gap-8">
-        {/* Brand + info */}
-        <div className="flex flex-col gap-16 md:col-span-4">
-          <h1 className="text-4xl md:text-[50px] max-w-lg leading-[0.9] underline tracking-[-0.02em] font-bold">
-            Let&apos;s work on something together
-          </h1>
+      {/* The purple runs the full width of the screen; the content inside
+          stops at the page max width and stays centred. */}
+      <div className="mx-auto flex w-full max-w-page flex-1 flex-col px-6">
+        <div className="grid min-h-50 grid-cols-1 gap-16 text-[12px] md:grid-cols-4 md:gap-8">
+          {/* Brand + info */}
+          <div className="flex flex-col gap-16 md:col-span-4">
+            <h1 className="text-4xl md:text-[50px] max-w-lg leading-[0.9] tracking-[-0.02em] font-bold">
+              {/* The whole line links to the contact page. On hover the
+                  underline draws in and the arrow nudges up and to the right. */}
+              <Link href="/contact" className="footer-cta">
+                <span className="footer-cta-text">
+                  Let&apos;s work on something together
+                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="footer-cta-icon"
+                  strokeWidth={2.5}
+                />
+              </Link>
+            </h1>
 
-          <div className="grid grid-cols-1 gap-12 border-t border-white/30 pt-10 text-lg md:grid-cols-2">
-            <div className="footer-section md:col-start-2">
-              <div className="grid grid-cols-3">
-                {sitemapColumns.map((column, i) => (
-                  <div key={i} className={i === 1 ? "col-start-2" : ""}>
-                    <LinkList links={column} />
-                  </div>
-                ))}
+            <div className="grid grid-cols-1 gap-12 border-t border-white/30 pt-10 text-lg md:grid-cols-2">
+              <div className="footer-section md:col-start-2">
+                <div className="grid grid-cols-3">
+                  {sitemapColumns.map((column, i) => (
+                    <div key={i} className={i === 1 ? "col-start-2" : ""}>
+                      <LinkList links={column} />
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Giant Wordmark */}
-      <div className="mt-auto pt-16 flex flex-col w-full justify-center overflow-visible text-center">
-        {/* Wraps onto two lines on narrow phones instead of squashing */}
-        <div className="flex flex-wrap justify-between gap-x-6 gap-y-3 mb-2 mr-1">
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="footer-link flex gap-4 items-center cursor-pointer"
-          >
-            Scroll back to top
-            <ChevronsUp className="w-4.5 h-4.5 mt-1" strokeWidth={1.5} />
-          </button>
-          <div className="flex items-center gap-5">
-            {socialLinks.map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="footer-link capitalize"
-              >
-                {label}
-              </a>
-            ))}
+        {/* Giant Wordmark */}
+        <div className="mt-auto pt-16 flex flex-col w-full justify-center overflow-visible text-center">
+          {/* Wraps onto two lines on narrow phones instead of squashing */}
+          <div className="flex flex-wrap justify-between gap-x-6 gap-y-3 mb-2 mr-1">
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="footer-link flex gap-4 items-center cursor-pointer"
+            >
+              Scroll back to top
+              <ChevronsUp className="w-4.5 h-4.5 mt-1" strokeWidth={1.5} />
+            </button>
+            <div className="flex items-center gap-5">
+              {socialLinks.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="footer-link capitalize"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
 
-        <h1 ref={wordmarkRef} aria-hidden="true" className="footer-wordmark">
-          {/* inline-block so this span is exactly as wide as the text,
-              which is what the effect above measures */}
-          <span ref={wordmarkTextRef} className="inline-block">
-            C<span className="footer-wordmark-flip mr-[-0.02em]">r</span>
-            ay Creativ
-            <span className="footer-wordmark-flip ml-[0.02em]">e</span>
-          </span>
-        </h1>
+          <h1 ref={wordmarkRef} aria-hidden="true" className="footer-wordmark">
+            {/* inline-block so this span is exactly as wide as the text,
+                which is what the effect above measures */}
+            <span ref={wordmarkTextRef} className="inline-block">
+              C<span className="footer-wordmark-flip mr-[-0.02em]">r</span>
+              ay Creativ
+              <span className="footer-wordmark-flip ml-[0.02em]">e</span>
+            </span>
+          </h1>
 
-        <div className="flex justify-end gap-7 my-2 mr-1">
-          <span>2026 &copy; Cray Creative. All rights reserved.</span>
+          <div className="flex justify-end gap-7 my-2 mr-1">
+            <span>2026 &copy; Cray Creative. All rights reserved.</span>
+          </div>
         </div>
       </div>
     </footer>

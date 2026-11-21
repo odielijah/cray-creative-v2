@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Barlow, Bebas_Neue } from "next/font/google";
 import SplashScreen from "@/app/(marketing)/components/shared/splash-screen";
+import CustomCursor from "@/app/(marketing)/components/shared/custom-cursor";
 import PageTransition from "@/app/(marketing)/components/shared/page-transition";
 import "./globals.css";
 
@@ -44,6 +45,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SplashScreen>
           <PageTransition>{children}</PageTransition>
         </SplashScreen>
+        {/* Sits outside the page content so it stays on top of everything */}
+        <CustomCursor />
       </body>
     </html>
   );

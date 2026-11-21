@@ -10,7 +10,7 @@ import {
   useReducedMotion,
   useSpring,
 } from "framer-motion";
-import type { Work } from "@/app/(marketing)/constants/works";
+import { works, type Work } from "@/app/(marketing)/constants/works";
 
 /**
  * Big "next project" title; on hover (fine pointers only) a preview of the
@@ -47,8 +47,11 @@ const NextProjectLink = ({ work }: { work: Work }) => {
       className="group relative mt-24 block border-t border-foreground/20 pt-6 md:mt-32"
     >
       <span className="flex justify-between text-lg tracking-wide text-foreground/50">
-        <span>Next project</span>
-        <span>{work.category}</span>
+        <span>Next page</span>
+        {/* Position in the full list */}
+        <span>
+          Project {work.id} of {works.length}
+        </span>
       </span>
       <span className="header-text relative z-10 mt-6 block translate-y-[0.08em]">
         {work.title}

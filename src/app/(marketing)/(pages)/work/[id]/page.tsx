@@ -22,6 +22,32 @@ const WorkDetail = async ({ params }: Props) => {
   const next = works[(index + 1) % works.length];
   // Placeholder gallery: borrow neighbouring images until real project shots exist.
   const gallery = [1, 2, 3].map((n) => works[(index + n) % works.length]);
+  const pair = gallery.slice(0, 2);
+  const wide = gallery[2];
+
+  // Placeholder details until each project has its own in constants/works.
+  const services = work.services ?? [
+    work.category,
+    "Art Direction",
+    "Post-Production",
+  ];
+  const summary =
+    work.summary ??
+    "A placeholder statement that sums up the project in a single line.";
+  const description =
+    work.description ??
+    "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Unde, temporibus dolorum nostrum sit doloribus nam. Odit, autem doloribus delectus?";
+  const details = [
+    { label: "Client", value: work.client ?? "Client name" },
+    { label: "Year", value: work.year ?? 2025 },
+    { label: "Category", value: work.category },
+  ];
+  const credits = work.credits ?? [
+    { role: "Creative Direction", name: "Jason Duval" },
+    { role: "Photography", name: "Michael Jordan" },
+    { role: "Videography", name: "Chris Evans" },
+    { role: "Post-Production", name: "Miguel Santos" },
+  ];
 
   return (
     <article className="pb-40">
@@ -38,39 +64,83 @@ const WorkDetail = async ({ params }: Props) => {
 
       {/* Hero */}
       <div className="relative aspect-4/5 overflow-hidden md:aspect-video">
-        <ParallaxImage src={work.src} alt={work.title} sizes="100vw" strength={12} />
+        <ParallaxImage
+          src={work.src}
+          alt={work.title}
+          sizes="100vw"
+          strength={12}
+        />
       </div>
 
-      {/* Meta */}
-      <div className="mt-6 grid gap-6 border-t border-foreground/20 pt-6 text-lg md:grid-cols-4">
-        <p className="text-foreground/50">
-          {String(work.id).padStart(2, "0")}
-        </p>
-        <p>{work.category}</p>
-        <p className="leading-tight md:col-span-2">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Unde,
-          temporibus dolorum nostrum sit doloribus nam. Odit, autem doloribus
-          delectus?
-        </p>
+      {/* Project details on the left, statement and description on the right */}
+      <div className="mt-16 grid gap-14 md:mt-24 md:grid-cols-12 md:gap-6">
+        <div className="md:col-span-4">
+          <h2 className="text-sm uppercase tracking-wider">Project details</h2>
+
+          <dl className="mt-8 flex flex-col gap-5 text-sm uppercase tracking-wider">
+            {details.map(({ label, value }) => (
+              <div key={label}>
+                <dt className="text-foreground/50">{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <ul className="mt-10 flex flex-wrap gap-2 text-sm uppercase tracking-wider">
+            {services.map((service) => (
+              <li
+                key={service}
+                className="rounded-full border border-foreground px-4 py-1.5"
+              >
+                {service}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-7 md:col-start-6">
+          <p className="text-2xl leading-tight tracking-tight md:text-3xl">
+            {summary}
+          </p>
+          <p className="mt-6 max-w-160 text-base leading-snug text-foreground/70 md:mt-8 md:text-lg">
+            {description}
+          </p>
+        </div>
       </div>
 
-      {/* Gallery */}
+      {/* Gallery: a pair of images side by side */}
       <div className="mt-24 grid gap-6 md:mt-32 md:grid-cols-2">
-        {gallery.map((item, i) => (
-          <div
-            key={item.id}
-            className={`relative overflow-hidden ${
-              i === 2 ? "aspect-4/5 md:col-span-2 md:aspect-video" : "aspect-4/5"
-            }`}
-          >
+        {pair.map((item) => (
+          <div key={item.id} className="relative aspect-4/5 overflow-hidden">
             <ParallaxImage
               src={item.src}
               alt=""
-              sizes={i === 2 ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
+              sizes="(min-width: 768px) 50vw, 100vw"
             />
           </div>
         ))}
       </div>
+
+      {/* Gallery: full-width closing image */}
+      <div className="relative mt-24 aspect-4/5 overflow-hidden md:mt-32 md:aspect-video">
+        <ParallaxImage src={wide.src} alt="" sizes="100vw" />
+      </div>
+
+      {/* Credits: left-aligned "role — name" lines in the right-hand column,
+          lined up with the statement and description above */}
+      <section className="mt-24 grid text-xs uppercase tracking-wider md:mt-32 md:grid-cols-12 md:gap-6 md:text-sm">
+        <div className="md:col-span-7 md:col-start-6">
+          <h2>Credits</h2>
+
+          <ul className="mt-6 flex flex-col gap-1.5">
+            {credits.map(({ role, name }) => (
+              <li key={role}>
+                {role} — {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* Next project */}
       <NextProjectLink work={next} />
