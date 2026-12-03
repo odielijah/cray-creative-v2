@@ -10,8 +10,6 @@ import { ArrowUpRight, ChevronsUp } from "lucide-react";
 
 type FooterLink = { label: string; href: string };
 
-// Every link here is a real page on the site. "/404" isn't a page of its own:
-// any address that doesn't exist shows the 404 page, and this is one of them.
 const sitemapColumns: FooterLink[][] = [
   [
     { label: "Home", href: "/" },
@@ -49,7 +47,7 @@ const LinkList = ({ links }: { links: FooterLink[] }) => (
   <ul className="flex flex-col">
     {links.map(({ label, href }) => (
       <li key={label}>
-        <Link href={href} className="footer-link">
+        <Link href={href} className="">
           {label}
         </Link>
       </li>
@@ -57,14 +55,11 @@ const LinkList = ({ links }: { links: FooterLink[] }) => (
   </ul>
 );
 
-// How far a letter's ink sits in from the left edge of its box, in em.
-// Every letter in a font carries a sliver of empty space on each side.
 const leftGapEm = (letter: string, font: CSSStyleDeclaration) => {
   const size = 200;
   const context = document.createElement("canvas").getContext("2d");
   if (!context) return 0;
   context.font = `${font.fontWeight} ${size}px ${font.fontFamily}`;
-  // actualBoundingBoxLeft is negative when the ink starts right of the origin.
   return -context.measureText(letter).actualBoundingBoxLeft / size;
 };
 
@@ -72,10 +67,6 @@ const Footer = () => {
   const wordmarkRef = useRef<HTMLHeadingElement>(null);
   const wordmarkTextRef = useRef<HTMLSpanElement>(null);
 
-  // Stretch the wordmark so its visible letters span exactly from the left
-  // edge to the right edge of the small text rows. CSS can't measure text, so
-  // we measure it once here and hand the numbers to the .footer-wordmark rule
-  // in globals.css, which does the sizing (and keeps it right on resize).
   useEffect(() => {
     const wordmark = wordmarkRef.current;
     const text = wordmarkTextRef.current;
@@ -83,7 +74,6 @@ const Footer = () => {
 
     let cancelled = false;
 
-    // Wait for the heading font, or we'd measure the fallback font instead.
     document.fonts.ready.then(() => {
       if (cancelled) return;
 
@@ -91,10 +81,7 @@ const Footer = () => {
       const fontSize = parseFloat(font.fontSize);
       if (!fontSize) return;
 
-      // Full width of the text in em, including the empty slivers at the ends.
       const widthEm = text.offsetWidth / fontSize;
-      // Empty space before the "C", and after the final "E" (it is mirrored,
-      // so the gap that is normally on its left ends up on the right).
       const startGap = leftGapEm("C", font);
       const endGap = leftGapEm("E", font);
 
@@ -115,15 +102,10 @@ const Footer = () => {
       id="footer"
       className="footer bg-[#9401fc] text-white relative flex min-h-dvh flex-col overflow-hidden pt-16 md:pt-28"
     >
-      {/* The purple runs the full width of the screen; the content inside
-          stops at the page max width and stays centred. */}
       <div className="mx-auto flex w-full max-w-page flex-1 flex-col px-6">
         <div className="grid min-h-50 grid-cols-1 gap-16 text-[12px] md:grid-cols-4 md:gap-8">
-          {/* Brand + info */}
           <div className="flex flex-col gap-16 md:col-span-4">
             <h1 className="text-4xl md:text-[50px] max-w-lg leading-[0.9] tracking-[-0.02em] font-bold">
-              {/* The whole line links to the contact page. On hover the
-                  underline draws in and the arrow nudges up and to the right. */}
               <Link href="/contact" className="footer-cta">
                 <span className="footer-cta-text">
                   Let&apos;s work on something together
@@ -150,14 +132,12 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Giant Wordmark */}
         <div className="mt-auto pt-16 flex flex-col w-full justify-center overflow-visible text-center">
-          {/* Wraps onto two lines on narrow phones instead of squashing */}
           <div className="flex flex-wrap justify-between gap-x-6 gap-y-3 mb-2 mr-1">
             <button
               type="button"
               onClick={scrollToTop}
-              className="footer-link flex gap-4 items-center cursor-pointer"
+              className="flex gap-4 items-center cursor-pointer"
             >
               Scroll back to top
               <ChevronsUp className="w-4.5 h-4.5 mt-1" strokeWidth={1.5} />
@@ -169,7 +149,7 @@ const Footer = () => {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className="footer-link capitalize"
+                  className="capitalize"
                 >
                   {label}
                 </a>
@@ -178,8 +158,6 @@ const Footer = () => {
           </div>
 
           <h1 ref={wordmarkRef} aria-hidden="true" className="footer-wordmark">
-            {/* inline-block so this span is exactly as wide as the text,
-                which is what the effect above measures */}
             <span ref={wordmarkTextRef} className="inline-block">
               C<span className="footer-wordmark-flip mr-[-0.02em]">r</span>
               ay Creativ

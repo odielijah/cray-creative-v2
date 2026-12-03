@@ -13,15 +13,12 @@ const field =
 
 const Contact = () => {
   return (
-    <div className="pb-24 md:pb-40">
+    <div className="flex min-h-[calc(100svh-7.5rem)] flex-col justify-center pb-16">
       <section>
-        {/* Font size follows the screen width (24vw), but never below 4.5rem
-            or above 24rem, so the heading always fits on one line. */}
-        <h1 className="header-text mb-10 translate-y-[0.08em] whitespace-nowrap text-[clamp(4.5rem,24vw,24rem)] md:mb-20">
+        <h1 className="header-text mb-10 translate-y-[-0.04em] whitespace-nowrap text-[clamp(4.5rem,24vw,24rem)] md:mb-20">
           say hello.
         </h1>
 
-        {/* Contact details + form: stacked on mobile, side by side from md up */}
         <div className="grid gap-16 pt-8 md:grid-cols-2 md:gap-20 md:pt-16">
           <div className="flex flex-col items-start">
             <p className="text-lg text-foreground/60">
@@ -30,10 +27,15 @@ const Contact = () => {
 
             <a
               href={`mailto:${EMAIL}`}
-              className="w-fit text-[clamp(2rem,4.4vw,4rem)] font-bold pb-6 leading-[0.95] tracking-tighter underline transition-opacity hover:opacity-60"
+              className="underline-reveal-trigger w-fit text-[clamp(2rem,4.4vw,4rem)] font-bold pb-6 leading-[0.95] tracking-tighter"
             >
-              {EMAIL.split("@")[0]}
-              <br />@{EMAIL.split("@")[1]}
+              <span className="underline-reveal underline-shown">
+                {EMAIL.split("@")[0]}
+              </span>
+              <br />
+              <span className="underline-reveal underline-shown">
+                @{EMAIL.split("@")[1]}
+              </span>
             </a>
 
             <ul className="flex flex-wrap items-center gap-y-2 text-lg text-foreground/50">

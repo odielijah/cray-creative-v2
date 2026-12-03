@@ -8,8 +8,6 @@ import { useLenis } from "lenis/react";
 import { Menu, X } from "lucide-react";
 import Logo from "@/app/(marketing)/components/shared/logo";
 
-// Size of the logo in the navbar: 44px tall (it is 64px at full size), with
-// the width following automatically. Change h-11 to make it bigger or smaller.
 const logoSize = "h-11 w-auto";
 
 const rightLinksData = [
@@ -22,12 +20,11 @@ const rightLinksData = [
 const isActive = (pathname: string, href: string) =>
   pathname === href || pathname.startsWith(`${href}/`);
 
-// Desktop links (md and up). Hidden on mobile, where the hamburger takes over.
 export function RightLinks() {
   const pathname = usePathname();
 
   return (
-    <div className="hidden items-center justify-end gap-[3vw] md:flex">
+    <div className="hidden items-center justify-end gap-9 md:flex">
       {rightLinksData.map((link) => (
         <Link
           key={link.href}
@@ -42,7 +39,6 @@ export function RightLinks() {
   );
 }
 
-// Full-screen menu shown on mobile when the hamburger is open.
 const MobileMenu = ({ onClose }: { onClose: () => void }) => {
   const pathname = usePathname();
 
@@ -59,7 +55,6 @@ const MobileMenu = ({ onClose }: { onClose: () => void }) => {
         {rightLinksData.map((link, index) => (
           <motion.div
             key={link.href}
-            // Each link slides up a little after the one before it.
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
@@ -89,7 +84,6 @@ export default function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  // While the menu is open: stop the page scrolling behind it.
   useEffect(() => {
     if (menuOpen) {
       lenis?.stop();
@@ -98,8 +92,6 @@ export default function Navbar() {
     }
   }, [menuOpen, lenis]);
 
-  // Close the menu with the Escape key, or if the screen gets wide
-  // enough to show the desktop links (e.g. rotating a tablet).
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -115,7 +107,6 @@ export default function Navbar() {
     window.addEventListener("keydown", onKeyDown);
     desktop.addEventListener("change", onResize);
 
-    // Cleanup: remove the listeners when the menu closes.
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       desktop.removeEventListener("change", onResize);
@@ -124,13 +115,9 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Blended layer: links + hamburger */}
       <header className="pointer-events-none fixed z-99 flex min-h-14 w-full items-center py-5 text-white mix-blend-difference">
-        {/* max-w-page keeps the links lined up with the page content on
-            very wide screens */}
-        <nav className="mx-auto flex w-full max-w-page items-center justify-between px-6">
+        <nav className="flex w-full items-center justify-between px-4 md:px-6">
           <div className="flex items-center justify-start gap-[5vw]">
-            {/* Invisible spacer so links stay where they were */}
             <div className="invisible w-13" aria-hidden>
               <Logo className={logoSize} />
             </div>
@@ -138,7 +125,6 @@ export default function Navbar() {
 
           <RightLinks />
 
-          {/* Hamburger (mobile only) */}
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
@@ -156,9 +142,8 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {/* Unblended layer: the real logo */}
       <div className="pointer-events-none fixed inset-x-0 top-0 z-100">
-        <div className="mx-auto flex min-h-14 w-full max-w-page items-center px-6 py-5">
+        <div className="flex min-h-14 w-full items-center px-6 py-5">
           <Link
             href="/"
             onClick={closeMenu}
@@ -169,7 +154,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* AnimatePresence lets the menu fade out before it's removed */}
       <AnimatePresence>
         {menuOpen && <MobileMenu onClose={closeMenu} />}
       </AnimatePresence>

@@ -9,9 +9,6 @@ import TeamWeb, {
 
 export const metadata = { title: "Studio — Cray Creative" };
 
-// ---------------------------------------------------------------------------
-// Page content. Everything below is placeholder copy — swap for the real thing.
-// ---------------------------------------------------------------------------
 
 const services: Service[] = [
   {
@@ -81,15 +78,14 @@ const team: TeamMember[] = [
 
 const Studio = () => {
   return (
-    <div className="flex flex-col gap-24 pb-40 md:gap-40">
-      {/* ---------- Intro ---------- */}
+    <div className="flex flex-col gap-24 pb-15 md:pb-40 md:gap-40">
       <section>
         <div className="mb-12 flex flex-col gap-8 md:mb-20 md:flex-row md:items-end md:justify-between">
-          <h1 className="header-text flex flex-col translate-y-[0.08em]">
+          <h1 className="header-text flex shrink-0 flex-col translate-y-[0.08em] text-[clamp(4.5rem,24vw,14rem)]">
             <span>The</span>
             <span>Studio</span>
           </h1>
-          <p className="max-w-130 text-xl md:mr-10 md:mb-1">
+          <p className="max-w-130 text-[clamp(1rem,0.9rem+0.6vw,1.25rem)] md:mr-10 md:mb-1">
             Cray Creative is a small, independent studio for branding, design,
             photography and film. We work with people who care about the details
             as much as we do.
@@ -106,14 +102,13 @@ const Studio = () => {
         </div>
       </section>
 
-      {/* ---------- Stats ---------- */}
       <section className="">
         <h2 className="max-w-[9em] font-heading text-[clamp(3.5rem,8vw,9rem)] uppercase leading-[0.82] tracking-[-0.02em]">
           We got tired of safe work, so we stopped making it.
         </h2>
 
         <div className="mt-24 grid gap-10 md:mt-40 md:grid-cols-2 md:gap-7">
-          <h3 className="max-w-[10em] font-heading text-4xl uppercase leading-[0.9] md:text-5xl">
+          <h3 className="max-w-[10em] font-heading text-[clamp(2.25rem,1.5rem+3vw,3rem)] uppercase leading-[0.9]">
             Small on purpose. Hands-on always. We&apos;re not small.
           </h3>
           <div className="grid grid-cols-2 gap-x-7 gap-y-10">
@@ -122,22 +117,20 @@ const Studio = () => {
                 key={stat.label}
                 className="border-t border-foreground/20 pt-4"
               >
-                <p className="font-heading text-7xl leading-none">
+                <p className="font-heading text-[clamp(3rem,2rem+6vw,4.5rem)] leading-none">
                   {stat.value}
                 </p>
-                <p className="mt-2 text-lg text-foreground/50">{stat.label}</p>
+                <p className="mt-2 text-md md:text-lg text-foreground/50">{stat.label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ---------- Services ---------- */}
       <section>
         <ServicesList services={services} />
       </section>
 
-      {/* ---------- Team ---------- */}
       <TeamWeb team={team}>
         <span>A small team,</span>
         <span>a shared obsession</span>

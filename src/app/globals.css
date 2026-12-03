@@ -79,28 +79,72 @@ body {
     @apply text-lg;
   }
 
-  .footer-link {
-    @apply transition-opacity hover:opacity-50;
-  }
-
+  /* Underline that draws in from the left on hover and runs behind the
+     letters. Put .underline-reveal on the text; it animates when the text or
+     a parent with .underline-reveal-trigger is hovered or focused.
+     --underline-halo must match the background behind the text. */
+  .underline-reveal,
   .footer-cta-text {
+    --underline-halo: var(--background);
     background-image: linear-gradient(currentColor, currentColor);
     background-repeat: no-repeat;
     /* Thick line sitting just under the baseline. */
     background-position: right 0 bottom 0.03em;
     background-size: 0% 0.1em;
-    /* A halo in the footer's purple cuts the line around descenders
+    /* A halo in the background colour cuts the line around descenders
        (g, y, ...) so it reads as passing behind the letters. */
     text-shadow:
-      0.03em 0 #9401fc,
-      -0.03em 0 #9401fc,
-      0.06em 0 #9401fc,
-      -0.06em 0 #9401fc,
-      0 0.03em #9401fc,
-      0 -0.03em #9401fc;
+      0.03em 0 var(--underline-halo),
+      -0.03em 0 var(--underline-halo),
+      0.06em 0 var(--underline-halo),
+      -0.06em 0 var(--underline-halo),
+      0 0.03em var(--underline-halo),
+      0 -0.03em var(--underline-halo);
     transition: background-size 1s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  /* Variant that starts underlined. On hover the line slides out to the
+     right, then draws back in from the left, with the same easing. */
+  .underline-reveal.underline-shown {
+    background-position: left 0 bottom 0.03em;
+    background-size: 100% 0.1em;
+  }
+
+  .underline-reveal.underline-shown:hover,
+  .underline-reveal.underline-shown:focus-visible,
+  .underline-reveal-trigger:hover .underline-reveal.underline-shown,
+  .underline-reveal-trigger:focus-visible .underline-reveal.underline-shown {
+    animation: underline-redraw 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes underline-redraw {
+    0% {
+      background-position: right 0 bottom 0.03em;
+      background-size: 100% 0.1em;
+    }
+    45% {
+      background-position: right 0 bottom 0.03em;
+      background-size: 0% 0.1em;
+    }
+    45.01% {
+      background-position: left 0 bottom 0.03em;
+      background-size: 0% 0.1em;
+    }
+    100% {
+      background-position: left 0 bottom 0.03em;
+      background-size: 100% 0.1em;
+    }
+  }
+
+  /* The footer is purple, so its halo is too. */
+  .footer-cta-text {
+    --underline-halo: #9401fc;
+  }
+
+  .underline-reveal:hover,
+  .underline-reveal:focus-visible,
+  .underline-reveal-trigger:hover .underline-reveal,
+  .underline-reveal-trigger:focus-visible .underline-reveal,
   .footer-cta:hover .footer-cta-text,
   .footer-cta:focus-visible .footer-cta-text {
     background-position: left 0 bottom 0.03em;
@@ -118,9 +162,11 @@ body {
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .underline-reveal,
     .footer-cta-text,
     .footer-cta-icon {
       transition: none;
+      animation: none !important;
     }
   }
 
@@ -132,7 +178,10 @@ body {
      variables; 4.26 and 0 are only stand-ins until then. Margins are in em so
      they shrink along with the text. */
   .footer-wordmark {
-    @apply block translate-y-[0.08em] -mt-[0.1em] -mb-[0.05em] whitespace-nowrap text-left font-heading leading-[0.9] tracking-[-0.03em];
+    /* pointer-events-none: the negative top margin pulls this box up over
+       the "Scroll back to top" / social links row; without it the wordmark
+       would swallow their clicks and hover. It is decorative anyway. */
+    @apply pointer-events-none block translate-y-[0.08em] -mt-[0.1em] -mb-[0.05em] whitespace-nowrap text-left font-heading leading-[0.9] tracking-[-0.03em];
     /* min(...): on very wide screens the footer stops at the page max width. */
     font-size: calc(
       (min(100vw, var(--container-page)) - 3.25rem) /

@@ -8,8 +8,6 @@ import {
 } from "@/app/(marketing)/config/slider-config";
 import { useInfiniteSlider } from "@/app/(marketing)/hooks/use-infinite-slider";
 
-// Image number (1..totalSlides) -> work page id.
-// If your projects in constants/projects.ts have ids, use: projects[n - 1].id
 const slideHref = (n: number) => `/work/${n}`;
 
 export default function InfiniteSlider() {
@@ -41,7 +39,6 @@ export default function InfiniteSlider() {
             }}
             onClick={(e) => {
               e.preventDefault();
-              // dataset.image is kept current by the hook as slides wrap
               const n = Number(
                 imgRefs.current[i]?.dataset.image ?? initialImageNumber,
               );

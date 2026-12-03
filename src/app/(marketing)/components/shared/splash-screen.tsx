@@ -30,7 +30,7 @@ export default function SplashScreen({
             }}
           >
             <motion.div
-              className="w-25"
+              className="flex w-25 justify-center"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: "easeOut" }}

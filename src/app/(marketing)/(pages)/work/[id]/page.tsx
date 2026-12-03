@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import NextProjectLink from "@/app/(marketing)/components/shared/next-project-link";
 import ParallaxImage from "@/app/(marketing)/components/shared/parallax-image";
@@ -20,12 +21,10 @@ const WorkDetail = async ({ params }: Props) => {
 
   const index = works.findIndex((w) => w.id === work.id);
   const next = works[(index + 1) % works.length];
-  // Placeholder gallery: borrow neighbouring images until real project shots exist.
   const gallery = [1, 2, 3].map((n) => works[(index + n) % works.length]);
   const pair = gallery.slice(0, 2);
   const wide = gallery[2];
 
-  // Placeholder details until each project has its own in constants/works.
   const services = work.services ?? [
     work.category,
     "Art Direction",
@@ -50,19 +49,22 @@ const WorkDetail = async ({ params }: Props) => {
   ];
 
   return (
-    <article className="pb-40">
+    <article className="pb-15 md:pb-40">
       <Link
         href="/work"
-        className="text-lg tracking-wide text-foreground/50 transition-opacity hover:opacity-50"
+        className="group inline-flex items-center gap-2 text-lg tracking-wide text-foreground/50"
       >
+        <ArrowLeft
+          className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-x-1 motion-reduce:transition-none"
+          strokeWidth={2}
+        />
         Back to projects
       </Link>
 
-      <h1 className="header-text mt-12 mb-10 translate-y-[0.08em] md:mt-16 md:mb-14">
+      <h1 className="header-text mt-12 mb-10 translate-y-[0.08em] text-[clamp(4.5rem,24vw,14rem)] md:mt-16 md:mb-14">
         {work.title}
       </h1>
 
-      {/* Hero */}
       <div className="relative aspect-4/5 overflow-hidden md:aspect-video">
         <ParallaxImage
           src={work.src}
@@ -72,7 +74,6 @@ const WorkDetail = async ({ params }: Props) => {
         />
       </div>
 
-      {/* Project details on the left, statement and description on the right */}
       <div className="mt-16 grid gap-14 md:mt-24 md:grid-cols-12 md:gap-6">
         <div className="md:col-span-4">
           <h2 className="text-sm uppercase tracking-wider">Project details</h2>
@@ -108,7 +109,6 @@ const WorkDetail = async ({ params }: Props) => {
         </div>
       </div>
 
-      {/* Gallery: a pair of images side by side */}
       <div className="mt-24 grid gap-6 md:mt-32 md:grid-cols-2">
         {pair.map((item) => (
           <div key={item.id} className="relative aspect-4/5 overflow-hidden">
@@ -121,13 +121,10 @@ const WorkDetail = async ({ params }: Props) => {
         ))}
       </div>
 
-      {/* Gallery: full-width closing image */}
-      <div className="relative mt-24 aspect-4/5 overflow-hidden md:mt-32 md:aspect-video">
+      <div className="relative mt-6 aspect-4/5 overflow-hidden md:aspect-video">
         <ParallaxImage src={wide.src} alt="" sizes="100vw" />
       </div>
 
-      {/* Credits: left-aligned "role — name" lines in the right-hand column,
-          lined up with the statement and description above */}
       <section className="mt-24 grid text-xs uppercase tracking-wider md:mt-32 md:grid-cols-12 md:gap-6 md:text-sm">
         <div className="md:col-span-7 md:col-start-6">
           <h2>Credits</h2>
@@ -142,7 +139,6 @@ const WorkDetail = async ({ params }: Props) => {
         </div>
       </section>
 
-      {/* Next project */}
       <NextProjectLink work={next} />
     </article>
   );

@@ -1,9 +1,7 @@
 type LogoProps = {
-  /** Extra classes for the svg, e.g. "h-11 w-auto" to resize it. */
   className?: string;
 };
 
-// Draws at 34 x 64px unless a className overrides the size.
 const Logo = ({ className }: LogoProps) => {
   return (
     <svg

@@ -45,7 +45,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SplashScreen>
           <PageTransition>{children}</PageTransition>
         </SplashScreen>
-        {/* Sits outside the page content so it stays on top of everything */}
         <CustomCursor />
       </body>
     </html>

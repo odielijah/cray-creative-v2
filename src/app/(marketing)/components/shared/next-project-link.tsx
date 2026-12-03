@@ -12,10 +12,6 @@ import {
 } from "framer-motion";
 import { works, type Work } from "@/app/(marketing)/constants/works";
 
-/**
- * Big "next project" title; on hover (fine pointers only) a preview of the
- * project's image fades in and trails the cursor.
- */
 const NextProjectLink = ({ work }: { work: Work }) => {
   const [hovered, setHovered] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -37,7 +33,6 @@ const NextProjectLink = ({ work }: { work: Work }) => {
       href={`/work/${work.id}`}
       onMouseEnter={(e) => {
         handleMove(e);
-        // Snap the spring to the entry point so the image doesn't fly in from 0,0.
         springX.jump(x.get());
         springY.jump(y.get());
         setHovered(true);
@@ -46,14 +41,13 @@ const NextProjectLink = ({ work }: { work: Work }) => {
       onMouseLeave={() => setHovered(false)}
       className="group relative mt-24 block border-t border-foreground/20 pt-6 md:mt-32"
     >
-      <span className="flex justify-between text-lg tracking-wide text-foreground/50">
+      <span className="flex justify-between items-center md:text-lg tracking-wide text-foreground/50">
         <span>Next page</span>
-        {/* Position in the full list */}
         <span>
           Project {work.id} of {works.length}
         </span>
       </span>
-      <span className="header-text relative z-10 mt-6 block translate-y-[0.08em]">
+      <span className="header-text relative z-10 mt-6 block translate-y-[0.08em] text-[clamp(4.5rem,24vw,14rem)]">
         {work.title}
       </span>
 
