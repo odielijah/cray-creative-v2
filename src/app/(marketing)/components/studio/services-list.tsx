@@ -51,24 +51,26 @@ const ServicesList = ({ services }: ServicesListProps) => {
               }
               setActive(index);
             }}
-            className="group grid gap-2 border-b border-foreground/20 px-4 py-6 md:px-6 transition-colors duration-200 data-[active=true]:bg-foreground data-[active=true]:text-background md:grid-cols-4 md:items-baseline-last md:gap-7"
+            className="group border-b border-foreground/20 px-4 py-6 md:px-6 transition-colors duration-200 data-[active=true]:bg-foreground data-[active=true]:text-background"
           >
-            <span className="hidden text-lg text-foreground/50 transition-colors duration-200 group-data-[active=true]:text-background/50 md:block">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <h2 className="font-heading text-5xl uppercase leading-[0.85] md:col-span-2 md:text-8xl">
-              {service.name}
-            </h2>
-            <p className="text-md md:text-lg leading-tight text-foreground/70 transition-colors duration-200 group-data-[active=true]:text-background/70">
-              {service.description}
-            </p>
+            <div className="mx-auto grid w-full max-w-page gap-2 md:grid-cols-4 md:items-baseline-last md:gap-7">
+              <span className="hidden text-lg text-foreground/50 transition-colors duration-200 group-data-[active=true]:text-background/50 md:block">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h2 className="font-heading text-5xl uppercase leading-[0.85] md:col-span-2 md:text-8xl">
+                {service.name}
+              </h2>
+              <p className="text-md md:text-lg leading-tight text-foreground/70 transition-colors duration-200 group-data-[active=true]:text-background/70">
+                {service.description}
+              </p>
+            </div>
           </li>
         ))}
       </ul>
 
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-10 hidden items-start gap-7 md:grid md:grid-cols-4"
+        className="pointer-events-none absolute inset-0 z-10 mx-auto hidden max-w-page items-start gap-7 md:grid md:grid-cols-4"
       >
         <motion.div
           className="w-3/4 max-w-60 justify-self-end md:col-start-3"

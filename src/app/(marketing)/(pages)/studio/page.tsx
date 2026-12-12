@@ -80,7 +80,7 @@ const Studio = () => {
   return (
     <div className="flex flex-col gap-24 pb-15 md:pb-40 md:gap-40">
       <section>
-        <div className="mb-12 flex flex-col gap-8 md:mb-20 md:flex-row md:items-end md:justify-between">
+        <div className="mx-auto mb-12 flex w-full max-w-page flex-col gap-8 md:mb-20 md:flex-row md:items-end md:justify-between">
           <h1 className="header-text flex shrink-0 flex-col translate-y-[0.08em] text-[clamp(4.5rem,24vw,14rem)]">
             <span>The</span>
             <span>Studio</span>
@@ -102,7 +102,7 @@ const Studio = () => {
         </div>
       </section>
 
-      <section className="">
+      <section className="mx-auto w-full max-w-page">
         <h2 className="max-w-[9em] font-heading text-[clamp(3.5rem,8vw,9rem)] uppercase leading-[0.82] tracking-[-0.02em]">
           We got tired of safe work, so we stopped making it.
         </h2>

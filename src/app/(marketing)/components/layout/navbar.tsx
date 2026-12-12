@@ -45,13 +45,13 @@ const MobileMenu = ({ onClose }: { onClose: () => void }) => {
   return (
     <motion.div
       id="mobile-menu"
-      className="fixed inset-0 z-98 flex flex-col justify-end bg-background px-6 pb-10 md:hidden"
+      className="fixed inset-0 z-98 flex flex-col justify-center bg-background px-6 md:hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <nav className="flex flex-col gap-2">
+      <nav className="flex flex-col items-center gap-2">
         {rightLinksData.map((link, index) => (
           <motion.div
             key={link.href}
@@ -67,7 +67,7 @@ const MobileMenu = ({ onClose }: { onClose: () => void }) => {
               href={link.href}
               onClick={onClose}
               aria-current={isActive(pathname, link.href) ? "page" : undefined}
-              className="block font-heading text-8xl uppercase leading-[0.85] aria-[current=page]:italic"
+              className="block font-heading text-7xl uppercase leading-[0.85] aria-[current=page]:text-pink-500"
             >
               {link.label}
             </Link>

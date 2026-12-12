@@ -13,7 +13,7 @@ const field =
 
 const Contact = () => {
   return (
-    <div className="flex min-h-[calc(100svh-7.5rem)] flex-col justify-center pb-16">
+    <div className="flex min-h-[calc(100svh-7.5rem)] flex-col justify-center max-w-page mx-auto pb-16">
       <section>
         <h1 className="header-text mb-10 translate-y-[-0.04em] whitespace-nowrap text-[clamp(4.5rem,24vw,24rem)] md:mb-20">
           say hello.
@@ -33,7 +33,7 @@ const Contact = () => {
                 {EMAIL.split("@")[0]}
               </span>
               <br />
-              <span className="underline-reveal underline-shown">
+              <span className="underline-reveal underline-shown [--underline-delay:0.12s]">
                 @{EMAIL.split("@")[1]}
               </span>
             </a>

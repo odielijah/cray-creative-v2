@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import { Barlow, Bebas_Neue } from "next/font/google";
 import SplashScreen from "@/app/(marketing)/components/shared/splash-screen";
 import CustomCursor from "@/app/(marketing)/components/shared/custom-cursor";
-import PageTransition from "@/app/(marketing)/components/shared/page-transition";
 import "./globals.css";
 
 const mango_grotesque_semibold = localFont({
@@ -42,9 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${mango_grotesque_regular.variable} ${mango_grotesque_semibold.variable} ${bebas_neue.variable} ${barlow.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SplashScreen>
-          <PageTransition>{children}</PageTransition>
-        </SplashScreen>
+        <SplashScreen>{children}</SplashScreen>
         <CustomCursor />
       </body>
     </html>

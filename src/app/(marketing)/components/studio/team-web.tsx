@@ -82,9 +82,9 @@ const TeamWeb = ({
   return (
     <section
       ref={ref}
-      className="relative aspect-400/760 md:aspect-video"
+      className="@container relative mx-auto aspect-400/760 w-full max-w-page md:aspect-video"
     >
-      <h2 className="absolute inset-0 flex flex-col items-center justify-center text-center font-heading text-[11vw] uppercase leading-[0.85] tracking-[-0.02em] md:text-[8.5vw]">
+      <h2 className="absolute inset-0 flex flex-col items-center justify-center text-center font-heading text-[11cqw] uppercase leading-[0.85] tracking-[-0.02em] md:text-[8.5cqw]">
         {children}
       </h2>
 
@@ -110,7 +110,7 @@ const TeamWeb = ({
             >
               <motion.div
                 title={person.name}
-                className="flex items-center gap-[0.5em] whitespace-nowrap rounded-full border border-foreground bg-background p-[0.3em] pr-[0.8em] font-heading text-[clamp(1.25rem,2.6vw,2.75rem)] uppercase leading-none"
+                className="flex items-center gap-[0.5em] whitespace-nowrap rounded-full border border-foreground bg-background p-[0.3em] pr-[0.8em] font-heading text-[clamp(1.25rem,2.6cqw,2.75rem)] uppercase leading-none"
                 initial={{ scale: 0, opacity: 0 }}
                 animate={show ? { scale: 1, opacity: 1 } : undefined}
                 transition={

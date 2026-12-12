@@ -37,7 +37,7 @@ const StatusPage = ({
       <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <Link
           href={link.href}
-          className="group inline-flex items-center gap-4 text-lg"
+          className="group inline-flex items-center gap-4 text-md md:text-lg"
         >
           <ArrowLeft
             className="h-4 w-4 transition-transform group-hover:-translate-x-1"

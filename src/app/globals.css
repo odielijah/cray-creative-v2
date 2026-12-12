@@ -22,7 +22,7 @@
 @theme {
   /* The widest the site's content ever gets. On screens wider than this the
      content stops growing and sits centred. Used as the max-w-page class. */
-  --container-page: 3000px;
+  --container-page: 2000px;
 
   --animate-marquee: marquee 30s linear infinite;
 
@@ -78,11 +78,6 @@ body {
   .footer-heading {
     @apply text-lg;
   }
-
-  /* Underline that draws in from the left on hover and runs behind the
-     letters. Put .underline-reveal on the text; it animates when the text or
-     a parent with .underline-reveal-trigger is hovered or focused.
-     --underline-halo must match the background behind the text. */
   .underline-reveal,
   .footer-cta-text {
     --underline-halo: var(--background);
@@ -114,7 +109,8 @@ body {
   .underline-reveal.underline-shown:focus-visible,
   .underline-reveal-trigger:hover .underline-reveal.underline-shown,
   .underline-reveal-trigger:focus-visible .underline-reveal.underline-shown {
-    animation: underline-redraw 1s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: underline-redraw 1s cubic-bezier(0.22, 1, 0.36, 1)
+    var(--underline-delay, 0s);
   }
 
   @keyframes underline-redraw {
@@ -153,7 +149,7 @@ body {
 
   /* Arrow that sits after the last word and scales with the text. */
   .footer-cta-icon {
-    @apply ml-[0.12em] inline-block size-[0.75em] align-baseline transition-transform duration-500 ease-out;
+    @apply ml-[0.12em] inline-block size-[0.75em] transition-transform duration-500 ease-out;
   }
 
   .footer-cta:hover .footer-cta-icon,
@@ -169,20 +165,8 @@ body {
       animation: none !important;
     }
   }
-
-  /* The wordmark stretches to exactly the width of the small text rows above
-     and below it: the screen width minus the footer's side padding (2 x 1.5rem)
-     and the rows' 0.25rem right margin, divided by how wide "CRAY CREATIVE" is
-     in em. footer.tsx measures that width (and the empty space the font leaves
-     left of the "C") once the font has loaded and stores both in the two
-     variables; 4.26 and 0 are only stand-ins until then. Margins are in em so
-     they shrink along with the text. */
   .footer-wordmark {
-    /* pointer-events-none: the negative top margin pulls this box up over
-       the "Scroll back to top" / social links row; without it the wordmark
-       would swallow their clicks and hover. It is decorative anyway. */
-    @apply pointer-events-none block translate-y-[0.08em] -mt-[0.1em] -mb-[0.05em] whitespace-nowrap text-left font-heading leading-[0.9] tracking-[-0.03em];
-    /* min(...): on very wide screens the footer stops at the page max width. */
+    @apply pointer-events-none block translate-y-[0.08em] mt-[-0.1em] mb-[0.05em] whitespace-nowrap text-left font-heading leading-[0.9] tracking-[-0.03em];
     font-size: calc(
       (min(100vw, var(--container-page)) - 3.25rem) /
         var(--wordmark-width-em, 4.26)

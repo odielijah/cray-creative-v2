@@ -70,7 +70,7 @@ const Merch = () => {
           ? ["lg:col-start-1", "lg:col-start-2 lg:self-end"]
           : ["lg:col-start-3", "lg:col-start-4"];
 
-        const textClass = `col-span-2 mb-6 max-w-4xl text-[clamp(2.25rem,8vw,5.5rem)] font-heading leading-[1.1] tracking-[-0.02em] lg:row-start-1 lg:mb-0 lg:self-start ${textColumn}`;
+        const textClass = `col-span-2 mb-6 text-[clamp(2.25rem,8vw,5.5rem)] font-heading leading-[1.1] tracking-[-0.02em] lg:row-start-1 lg:mb-0 lg:self-start ${textColumn}`;
         const statement = statements[rowIndex];
 
         return (

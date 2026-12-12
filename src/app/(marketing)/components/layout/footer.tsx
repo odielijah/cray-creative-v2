@@ -100,21 +100,24 @@ const Footer = () => {
   return (
     <footer
       id="footer"
-      className="footer bg-[#9401fc] text-white relative flex min-h-dvh flex-col overflow-hidden pt-16 md:pt-28"
+      className="footer bg-[#9401fc] text-white relative flex min-h-0 md:min-h-[min(100dvh,1250px)] flex-col overflow-hidden pt-12 md:pt-28"
     >
       <div className="mx-auto flex w-full max-w-page flex-1 flex-col px-6">
         <div className="grid min-h-50 grid-cols-1 gap-16 text-[12px] md:grid-cols-4 md:gap-8">
           <div className="flex flex-col gap-16 md:col-span-4">
-            <h1 className="text-4xl md:text-[50px] max-w-lg leading-[0.9] tracking-[-0.02em] font-bold">
+            <h1 className="text-[28px] sm:text-4xl sm:max-w-md md:text-[50px] md:max-w-lg leading-[0.9] tracking-[-0.02em] font-bold">
               <Link href="/contact" className="footer-cta">
                 <span className="footer-cta-text">
-                  Let&apos;s work on something together
+                  Let&apos;s work on something{" "}
+                  <span className="inline-block whitespace-nowrap">
+                    together
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="footer-cta-icon"
+                      strokeWidth={2.5}
+                    />
+                  </span>
                 </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="footer-cta-icon"
-                  strokeWidth={2.5}
-                />
               </Link>
             </h1>
 
@@ -132,24 +135,26 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-auto pt-16 flex flex-col w-full justify-center overflow-visible text-center">
-          <div className="flex flex-wrap justify-between gap-x-6 gap-y-3 mb-2 mr-1">
+        <div className="mt-16 md:mt-auto pt-8 md:pt-16 flex flex-col w-full overflow-visible">
+          {/* Navigation and socials */}
+          <div className="flex flex-col gap-5 mb-4 md:flex-row md:justify-between md:items-center">
             <button
               type="button"
               onClick={scrollToTop}
-              className="flex gap-4 items-center cursor-pointer"
+              className="hidden sm:flex items-center gap-3 w-fit cursor-pointer text-sm"
             >
               Scroll back to top
-              <ChevronsUp className="w-4.5 h-4.5 mt-1" strokeWidth={1.5} />
+              <ChevronsUp className="w-4 h-4" strokeWidth={1.5} />
             </button>
-            <div className="flex items-center gap-5">
+
+            <div className="flex items-center gap-6 text-sm">
               {socialLinks.map(({ label, href }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className="capitalize"
+                  className="capitalize hover:opacity-70 transition-opacity"
                 >
                   {label}
                 </a>
@@ -157,7 +162,12 @@ const Footer = () => {
             </div>
           </div>
 
-          <h1 ref={wordmarkRef} aria-hidden="true" className="footer-wordmark">
+          {/* Wordmark */}
+          <h1
+            ref={wordmarkRef}
+            aria-hidden="true"
+            className="footer-wordmark w-full text-center"
+          >
             <span ref={wordmarkTextRef} className="inline-block">
               C<span className="footer-wordmark-flip mr-[-0.02em]">r</span>
               ay Creativ
@@ -165,7 +175,8 @@ const Footer = () => {
             </span>
           </h1>
 
-          <div className="flex justify-end gap-7 my-2 mr-1">
+          {/* Copyright */}
+          <div className="flex justify-end my-3 text-sm">
             <span>2026 &copy; Cray Creative. All rights reserved.</span>
           </div>
         </div>
