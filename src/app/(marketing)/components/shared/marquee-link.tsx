@@ -1,4 +1,4 @@
-import Link from "next/link";
+import TransitionLink from "./transition-link";
 
 type MarqueeLinkProps = {
   href: string;
@@ -18,7 +18,7 @@ const MarqueeLink = ({
   className = "",
 }: MarqueeLinkProps) => {
   return (
-    <Link
+    <TransitionLink
       href={href}
       className={`group block overflow-hidden border-y border-foreground/20 py-4 ${className}`}
     >
@@ -38,7 +38,7 @@ const MarqueeLink = ({
           </div>
         ))}
       </div>
-    </Link>
+    </TransitionLink>
   );
 };
 

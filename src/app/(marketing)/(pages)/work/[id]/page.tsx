@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import NextProjectLink from "@/app/(marketing)/components/shared/next-project-link";
 import ParallaxImage from "@/app/(marketing)/components/shared/parallax-image";
 import { getWork, works } from "@/app/(marketing)/constants/works";
+import TransitionLink from "@/app/(marketing)/components/shared/transition-link";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -50,7 +50,7 @@ const WorkDetail = async ({ params }: Props) => {
 
   return (
     <article className="pb-15 md:pb-40">
-      <Link
+      <TransitionLink
         href="/work"
         className="group inline-flex items-center gap-2 text-lg tracking-wide text-foreground/50"
       >
@@ -59,7 +59,7 @@ const WorkDetail = async ({ params }: Props) => {
           strokeWidth={2}
         />
         Back to projects
-      </Link>
+      </TransitionLink>
 
       <h1 className="header-text mt-12 mb-10 translate-y-[0.08em] text-[clamp(4.5rem,24vw,14rem)] md:mt-16 md:mb-14">
         {work.title}

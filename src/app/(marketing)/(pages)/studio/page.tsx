@@ -1,4 +1,3 @@
-import Link from "next/link";
 import ParallaxImage from "@/app/(marketing)/components/shared/parallax-image";
 import ServicesList, {
   type Service,

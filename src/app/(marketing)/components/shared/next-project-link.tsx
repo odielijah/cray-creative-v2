@@ -2,7 +2,6 @@
 
 import { useState, type MouseEvent } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   AnimatePresence,
   motion,
@@ -11,6 +10,7 @@ import {
   useSpring,
 } from "framer-motion";
 import { works, type Work } from "@/app/(marketing)/constants/works";
+import TransitionLink from "./transition-link";
 
 const NextProjectLink = ({ work }: { work: Work }) => {
   const [hovered, setHovered] = useState(false);
@@ -29,7 +29,7 @@ const NextProjectLink = ({ work }: { work: Work }) => {
   };
 
   return (
-    <Link
+    <TransitionLink
       href={`/work/${work.id}`}
       onMouseEnter={(e) => {
         handleMove(e);
@@ -77,7 +77,7 @@ const NextProjectLink = ({ work }: { work: Work }) => {
           </motion.div>
         )}
       </AnimatePresence>
-    </Link>
+    </TransitionLink>
   );
 };
 

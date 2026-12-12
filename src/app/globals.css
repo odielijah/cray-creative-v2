@@ -166,7 +166,7 @@ body {
     }
   }
   .footer-wordmark {
-    @apply pointer-events-none block translate-y-[0.08em] mt-[-0.1em] mb-[0.05em] whitespace-nowrap text-left font-heading leading-[0.9] tracking-[-0.03em];
+    @apply pointer-events-none block translate-y-[0.08em] mt-[-0.1em] whitespace-nowrap text-left font-heading leading-[0.9] tracking-[-0.03em];
     font-size: calc(
       (min(100vw, var(--container-page)) - 3.25rem) /
         var(--wordmark-width-em, 4.26)

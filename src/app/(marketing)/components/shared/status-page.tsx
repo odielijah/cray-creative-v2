@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import TransitionLink from "./transition-link";
 
 type StatusPageProps = {
   title: React.ReactNode;
@@ -35,7 +36,7 @@ const StatusPage = ({
       </div>
 
       <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-        <Link
+        <TransitionLink
           href={link.href}
           className="group inline-flex items-center gap-4 text-md md:text-lg"
         >
@@ -44,7 +45,7 @@ const StatusPage = ({
             strokeWidth={2}
           />
           {link.label}
-        </Link>
+        </TransitionLink>
         {note && <p className="text-base md:text-lg">{note}</p>}
       </div>
     </div>

@@ -1,3 +1,8 @@
+
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+
 const EMAIL = "greetings@cray.com";
 
 const SOCIALS = [
@@ -11,21 +16,74 @@ const label = "flex flex-col text-sm text-foreground";
 const field =
   "w-full border-b border-foreground/30 bg-transparent pb-3 pt-2 text-lg outline-none transition-colors placeholder:text-foreground/35 focus:border-foreground";
 
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.15,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: {
+    opacity: 0,
+    y: 30,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  },
+};
+
 const Contact = () => {
+  const shouldReduceMotion = useReducedMotion();
+
+  const variants = shouldReduceMotion
+    ? {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1 },
+      }
+    : itemVariants;
+
   return (
     <div className="flex min-h-[calc(100svh-7.5rem)] flex-col justify-center max-w-page mx-auto pb-16">
       <section>
-        <h1 className="header-text mb-10 translate-y-[-0.04em] whitespace-nowrap text-[clamp(4.5rem,24vw,24rem)] md:mb-20">
+        {/* Heading */}
+        <motion.h1
+          variants={variants}
+          initial="hidden"
+          animate="visible"
+          className="header-text mb-10 translate-y-[-0.04em] whitespace-nowrap text-[clamp(4.5rem,24vw,24rem)] md:mb-20"
+        >
           say hello.
-        </h1>
+        </motion.h1>
 
-        <div className="grid gap-16 pt-8 md:grid-cols-2 md:gap-20 md:pt-16">
-          <div className="flex flex-col items-start">
-            <p className="text-lg text-foreground/60">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="grid gap-16 pt-8 md:grid-cols-2 md:gap-20 md:pt-16"
+        >
+          {/* Contact information */}
+          <motion.div
+            variants={containerVariants}
+            className="flex flex-col items-start"
+          >
+            <motion.p
+              variants={variants}
+              className="text-lg text-foreground/60"
+            >
               Prefer to write directly?
-            </p>
+            </motion.p>
 
-            <a
+            <motion.a
+              variants={variants}
               href={`mailto:${EMAIL}`}
               className="underline-reveal-trigger w-fit text-[clamp(2rem,4.4vw,4rem)] font-bold pb-6 leading-[0.95] tracking-tighter"
             >
@@ -36,9 +94,12 @@ const Contact = () => {
               <span className="underline-reveal underline-shown [--underline-delay:0.12s]">
                 @{EMAIL.split("@")[1]}
               </span>
-            </a>
+            </motion.a>
 
-            <ul className="flex flex-wrap items-center gap-y-2 text-lg text-foreground/50">
+            <motion.ul
+              variants={variants}
+              className="flex flex-wrap items-center gap-y-2 text-lg text-foreground/50"
+            >
               {SOCIALS.map(({ label, href }, i) => (
                 <li key={label} className="flex items-center">
                   {i > 0 && (
@@ -56,47 +117,51 @@ const Contact = () => {
                   </a>
                 </li>
               ))}
-            </ul>
-          </div>
+            </motion.ul>
+          </motion.div>
 
-          <form className="flex flex-col gap-8 text-foreground">
-            <label className={label}>
-              <input
-                type="text"
-                name="name"
-                autoComplete="name"
-                placeholder="Name"
-                className={field}
-              />
-            </label>
+          {/* Contact form */}
+          <motion.form
+            variants={containerVariants}
+            className="flex flex-col gap-8 text-foreground"
+          >
+            {[
+              { name: "name", type: "text", placeholder: "Name" },
+              { name: "email", type: "email", placeholder: "Email" },
+            ].map(({ name, type, placeholder }) => (
+              <motion.label
+                key={name}
+                variants={variants}
+                className={label}
+              >
+                <input
+                  type={type}
+                  name={name}
+                  autoComplete={name}
+                  placeholder={placeholder}
+                  className={field}
+                />
+              </motion.label>
+            ))}
 
-            <label className={label}>
-              <input
-                type="email"
-                name="email"
-                autoComplete="email"
-                placeholder="Email"
-                className={field}
-              />
-            </label>
-
-            <label className={label}>
+            <motion.label variants={variants} className={label}>
               <textarea
                 name="project"
                 rows={1}
                 placeholder="What's your project about?"
                 className={`${field} resize-none`}
               />
-            </label>
+            </motion.label>
 
-            <button
+            <motion.button
+              variants={variants}
               type="submit"
               className="w-fit text-lg underline underline-offset-2 transition-colors"
             >
               Send message
-            </button>
-          </form>
-        </div>
+            </motion.button>
+          </motion.form>
+        </motion.div>
       </section>
     </div>
   );

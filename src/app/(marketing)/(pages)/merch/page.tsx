@@ -1,6 +1,7 @@
-import Link from "next/link";
+"use client";
 
 import ParallaxImage from "@/app/(marketing)/components/shared/parallax-image";
+import TransitionLink from "../../components/shared/transition-link";
 
 const products = [
   { name: "Cray Tee — Black", src: "/images/slide-1.webp" },
@@ -40,7 +41,7 @@ type ProductCardProps = {
 const ProductCard = ({ name, src, number, className }: ProductCardProps) => {
   return (
     <article className={`group ${className}`}>
-      <Link
+      <TransitionLink
         href="/coming-soon"
         className="relative block aspect-4/5 overflow-hidden bg-foreground/5"
       >
@@ -50,7 +51,7 @@ const ProductCard = ({ name, src, number, className }: ProductCardProps) => {
           sizes="(min-width: 1024px) 33vw, 50vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-      </Link>
+      </TransitionLink>
       <div className="mt-2 flex justify-between gap-4 text-sm md:text-base">
         <span>{name}</span>
         <span>{String(number).padStart(2, "0")}</span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePageTransition } from "@/app/(marketing)/components/providers/page-transition-provider";
 import {
   sliderConfig,
   slideSrc,
@@ -11,7 +11,7 @@ import { useInfiniteSlider } from "@/app/(marketing)/hooks/use-infinite-slider";
 const slideHref = (n: number) => `/work/${n}`;
 
 export default function InfiniteSlider() {
-  const router = useRouter();
+  const { navigate } = usePageTransition();
   const { sliderRef, slideRefs, imgRefs, titleRefs, slideCount } =
     useInfiniteSlider();
 
@@ -23,7 +23,7 @@ export default function InfiniteSlider() {
     >
       <div className="absolute top-35 left-6 text-black z-50">
         <h1 className="header-text w-[80%] flex flex-col">
-          <span>Cray</span> 
+          <span>Cray</span>
           <span>create</span>
         </h1>
       </div>
@@ -42,7 +42,7 @@ export default function InfiniteSlider() {
               const n = Number(
                 imgRefs.current[i]?.dataset.image ?? initialImageNumber,
               );
-              router.push(slideHref(n));
+              navigate(slideHref(n)); // replaces router.push(...)
             }}
             className="group absolute left-0 bottom-0 hover:cursor-pointer overflow-hidden will-change-[transform,width,height]"
           >

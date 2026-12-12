@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import Link from "next/link";
+import TransitionLink from "@/app/(marketing)/components/shared/transition-link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { Menu, X } from "lucide-react";
@@ -26,14 +26,14 @@ export function RightLinks() {
   return (
     <div className="hidden items-center justify-end gap-9 md:flex">
       {rightLinksData.map((link) => (
-        <Link
+        <TransitionLink
           key={link.href}
           href={link.href}
           aria-current={isActive(pathname, link.href) ? "page" : undefined}
           className="pointer-events-auto aria-[current=page]:italic"
         >
           {link.label}
-        </Link>
+        </TransitionLink>
       ))}
     </div>
   );
@@ -63,14 +63,14 @@ const MobileMenu = ({ onClose }: { onClose: () => void }) => {
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            <Link
+            <TransitionLink
               href={link.href}
               onClick={onClose}
               aria-current={isActive(pathname, link.href) ? "page" : undefined}
               className="block font-heading text-7xl uppercase leading-[0.85] aria-[current=page]:text-pink-500"
             >
               {link.label}
-            </Link>
+            </TransitionLink>
           </motion.div>
         ))}
       </nav>
@@ -115,7 +115,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="pointer-events-none fixed z-99 flex min-h-14 w-full items-center py-5 text-white mix-blend-difference">
+      <header className="pointer-events-none fixed z-120 flex min-h-14 w-full items-center py-5 text-white mix-blend-difference">
         <nav className="flex w-full items-center justify-between px-4 md:px-6">
           <div className="flex items-center justify-start gap-[5vw]">
             <div className="invisible w-13" aria-hidden>
@@ -142,15 +142,15 @@ export default function Navbar() {
         </nav>
       </header>
 
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-100">
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-121">
         <div className="flex min-h-14 w-full items-center px-6 py-5">
-          <Link
+          <TransitionLink
             href="/"
             onClick={closeMenu}
             className="pointer-events-auto w-13"
           >
             <Logo className={logoSize} />
-          </Link>
+          </TransitionLink>
         </div>
       </div>
 

@@ -7,6 +7,7 @@ import {
   RiLinkedinFill,
 } from "@remixicon/react";
 import { ArrowUpRight, ChevronsUp } from "lucide-react";
+import TransitionLink from "../shared/transition-link";
 
 type FooterLink = { label: string; href: string };
 
@@ -47,9 +48,9 @@ const LinkList = ({ links }: { links: FooterLink[] }) => (
   <ul className="flex flex-col">
     {links.map(({ label, href }) => (
       <li key={label}>
-        <Link href={href} className="">
+        <TransitionLink href={href} className="">
           {label}
-        </Link>
+        </TransitionLink>
       </li>
     ))}
   </ul>
@@ -106,7 +107,7 @@ const Footer = () => {
         <div className="grid min-h-50 grid-cols-1 gap-16 text-[12px] md:grid-cols-4 md:gap-8">
           <div className="flex flex-col gap-16 md:col-span-4">
             <h1 className="text-[28px] sm:text-4xl sm:max-w-md md:text-[50px] md:max-w-lg leading-[0.9] tracking-[-0.02em] font-bold">
-              <Link href="/contact" className="footer-cta">
+              <TransitionLink href="/contact" className="footer-cta">
                 <span className="footer-cta-text">
                   Let&apos;s work on something{" "}
                   <span className="inline-block whitespace-nowrap">
@@ -118,7 +119,7 @@ const Footer = () => {
                     />
                   </span>
                 </span>
-              </Link>
+              </TransitionLink>
             </h1>
 
             <div className="grid grid-cols-1 gap-12 border-t border-white/30 pt-10 text-lg md:grid-cols-2">
@@ -141,13 +142,13 @@ const Footer = () => {
             <button
               type="button"
               onClick={scrollToTop}
-              className="hidden sm:flex items-center gap-3 w-fit cursor-pointer text-sm"
+              className="hidden sm:flex items-center gap-3 w-fit cursor-pointer text-sm md:text-lg"
             >
               Scroll back to top
               <ChevronsUp className="w-4 h-4" strokeWidth={1.5} />
             </button>
 
-            <div className="flex items-center gap-6 text-sm">
+            <div className="flex items-center gap-6 text-sm md:text-lg">
               {socialLinks.map(({ label, href }) => (
                 <a
                   key={label}
@@ -176,7 +177,7 @@ const Footer = () => {
           </h1>
 
           {/* Copyright */}
-          <div className="flex justify-end my-3 text-sm">
+          <div className="flex justify-end mb-4 text-sm md:text-lg">
             <span>2026 &copy; Cray Creative. All rights reserved.</span>
           </div>
         </div>

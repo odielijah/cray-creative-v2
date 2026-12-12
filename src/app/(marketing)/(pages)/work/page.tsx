@@ -4,8 +4,8 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ParallaxImage from "@/app/(marketing)/components/shared/parallax-image";
 import { ChevronsDown } from "lucide-react";
-import Link from "next/link";
 import { works } from "@/app/(marketing)/constants/works";
+import TransitionLink from "../../components/shared/transition-link";
 
 const content = works;
 
@@ -199,7 +199,7 @@ const Work = () => {
                 {String(item.id).padStart(2, "0")}
               </span>
 
-              <Link
+              <TransitionLink
                 href={`/work/${item.id}`}
                 className="group relative block aspect-4/5 overflow-hidden cursor-pointer"
               >
@@ -209,7 +209,7 @@ const Work = () => {
                   sizes="(min-width: 768px) 33vw, 50vw"
                   className="transition-transform duration-500 ease-out group-hover:scale-110"
                 />
-              </Link>
+              </TransitionLink>
 
               <div className="flex flex-col pt-3 text-sm md:flex-row md:items-center md:justify-between md:gap-4 md:text-base">
                 <span>{item.title}</span>
