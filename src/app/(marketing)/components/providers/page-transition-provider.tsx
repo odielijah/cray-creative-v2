@@ -20,6 +20,28 @@ type TransitionContextType = {
 
 const TransitionContext = createContext<TransitionContextType | null>(null);
 
+// Replace these with your brand colours later.
+const CURTAIN_COLORS = [
+  "#530050", // dark pink
+  "#fa27f2", // pink
+  "#2e0057", // dark purple
+  "#9401fc", // purple
+  "#fae300", // yellow
+];
+
+function getRandomColors() {
+  const colors = [...CURTAIN_COLORS];
+
+  // Shuffle the palette.
+  for (let i = colors.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [colors[i], colors[j]] = [colors[j], colors[i]];
+  }
+
+  // Return two different colours.
+  return colors.slice(0, 2);
+}
+
 export function usePageTransition() {
   const context = useContext(TransitionContext);
 
@@ -57,6 +79,9 @@ export default function PageTransitionProvider({
       setIsTransitioning(true);
       lenis?.stop();
 
+      // Pick two random colours for this transition.
+      const [firstColor, secondColor] = getRandomColors();
+
       // Darken the current page.
       await animate(
         ".page-transition-overlay",
@@ -67,25 +92,27 @@ export default function PageTransitionProvider({
         },
       );
 
-      // Cover the screen with three colours.
+      // First random colour.
       await animate(
         ".pink-curtain",
-        { y: "0%" },
+        { y: "0%", backgroundColor: firstColor },
         {
           duration: 0.3,
           ease: easeInOut,
         },
       );
 
+      // Second random colour.
       await animate(
         ".purple-curtain",
-        { y: "0%" },
+        { y: "0%", backgroundColor: secondColor },
         {
           duration: 0.3,
           ease: easeInOut,
         },
       );
 
+      // Final white curtain.
       await animate(
         ".white-curtain",
         { y: "0%" },
@@ -112,6 +139,7 @@ export default function PageTransitionProvider({
       await animate(".pink-curtain", { y: "100%" }, { duration: 0 });
       await animate(".purple-curtain", { y: "100%" }, { duration: 0 });
       await animate(".white-curtain", { y: "100%" }, { duration: 0 });
+
       await animate(
         ".page-transition-overlay",
         { opacity: 0 },
@@ -138,19 +166,25 @@ export default function PageTransitionProvider({
           style={{ opacity: 0 }}
         />
 
-        {/* Pink curtain */}
+        {/* First random colour */}
         <div
-          className="pink-curtain pointer-events-none fixed inset-0 z-110 bg-[#f928f1]"
-          style={{ transform: "translateY(100%)" }}
+          className="pink-curtain pointer-events-none fixed inset-0 z-110"
+          style={{
+            transform: "translateY(100%)",
+            backgroundColor: CURTAIN_COLORS[0],
+          }}
         />
 
-        {/* Purple curtain */}
+        {/* Second random colour */}
         <div
-          className="purple-curtain pointer-events-none fixed inset-0 z-111 bg-[#891dd6]"
-          style={{ transform: "translateY(100%)" }}
+          className="purple-curtain pointer-events-none fixed inset-0 z-111"
+          style={{
+            transform: "translateY(100%)",
+            backgroundColor: CURTAIN_COLORS[1],
+          }}
         />
 
-        {/* White curtain */}
+        {/* Permanent white curtain */}
         <div
           className="white-curtain pointer-events-none fixed inset-0 z-112 bg-white"
           style={{ transform: "translateY(100%)" }}
