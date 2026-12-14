@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
@@ -87,11 +86,11 @@ const Contact = () => {
               href={`mailto:${EMAIL}`}
               className="underline-reveal-trigger w-fit text-[clamp(2rem,4.4vw,4rem)] font-bold pb-6 leading-[0.95] tracking-tighter"
             >
-              <span className="underline-reveal underline-shown">
+              <span className="underline-reveal underline-shown underline-twice">
                 {EMAIL.split("@")[0]}
               </span>
               <br />
-              <span className="underline-reveal underline-shown [--underline-delay:0.12s]">
+              <span className="underline-reveal underline-shown underline-twice [--underline-delay:0.12s]">
                 @{EMAIL.split("@")[1]}
               </span>
             </motion.a>

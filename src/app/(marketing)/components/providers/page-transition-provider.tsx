@@ -5,11 +5,12 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
 } from "react";
-import { easeInOut, useAnimate } from "framer-motion";
+import gsap from "gsap";
 import { usePathname, useRouter } from "next/navigation";
 import { useLenis } from "lenis/react";
 
@@ -63,14 +64,39 @@ export default function PageTransitionProvider({
   const pathname = usePathname();
   const lenis = useLenis();
 
-  const [scope, animate] = useAnimate();
+  const overlay = useRef<HTMLDivElement>(null);
+  const firstCurtain = useRef<HTMLDivElement>(null);
+  const secondCurtain = useRef<HTMLDivElement>(null);
+  const whiteCurtain = useRef<HTMLDivElement>(null);
+
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const isNavigating = useRef(false);
   const nextPath = useRef<string | null>(null);
+  const timeline = useRef<gsap.core.Timeline | null>(null);
+
+  // Move every layer back to its hidden starting position.
+  const resetLayers = useCallback(() => {
+    gsap.set(
+      [firstCurtain.current, secondCurtain.current, whiteCurtain.current],
+      // y: 0 clears the pixel offset GSAP reads from the inline transform
+      { y: 0, yPercent: 100 },
+    );
+    gsap.set(overlay.current, { opacity: 0 });
+  }, []);
+
+  // Position the layers before first paint, and stop any running
+  // transition if the provider unmounts.
+  useLayoutEffect(() => {
+    resetLayers();
+
+    return () => {
+      timeline.current?.kill();
+    };
+  }, [resetLayers]);
 
   const navigate = useCallback(
-    async (href: string, replace = false) => {
+    (href: string, replace = false) => {
       const targetPath = href.split(/[?#]/)[0];
 
       if (isNavigating.current || targetPath === pathname) return;
@@ -81,94 +107,55 @@ export default function PageTransitionProvider({
 
       // Pick two random colours for this transition.
       const [firstColor, secondColor] = getRandomColors();
+      gsap.set(firstCurtain.current, { backgroundColor: firstColor });
+      gsap.set(secondCurtain.current, { backgroundColor: secondColor });
 
-      // Darken the current page.
-      await animate(
-        ".page-transition-overlay",
-        { opacity: 0.7 },
-        {
-          duration: 0.3,
-          ease: "easeInOut",
-        },
-      );
+      timeline.current = gsap
+        .timeline({
+          defaults: { duration: 0.3, ease: "power1.inOut" },
+          onComplete: () => {
+            nextPath.current = targetPath;
 
-      // First random colour.
-      await animate(
-        ".pink-curtain",
-        { y: "0%", backgroundColor: firstColor },
-        {
-          duration: 0.3,
-          ease: easeInOut,
-        },
-      );
-
-      // Second random colour.
-      await animate(
-        ".purple-curtain",
-        { y: "0%", backgroundColor: secondColor },
-        {
-          duration: 0.3,
-          ease: easeInOut,
-        },
-      );
-
-      // Final white curtain.
-      await animate(
-        ".white-curtain",
-        { y: "0%" },
-        {
-          duration: 0.3,
-          ease: easeInOut,
-        },
-      );
-
-      nextPath.current = targetPath;
-
-      // Navigate to the new page.
-      replace ? router.replace(href) : router.push(href);
+            // Navigate to the new page.
+            if (replace) router.replace(href);
+            else router.push(href);
+          },
+        })
+        .to(overlay.current, { opacity: 0.7 }) // darken the current page
+        .to(firstCurtain.current, { yPercent: 0 })
+        .to(secondCurtain.current, { yPercent: 0 })
+        .to(whiteCurtain.current, { yPercent: 0 });
     },
-    [animate, lenis, pathname, router],
+    [lenis, pathname, router],
   );
 
+  // Once the new route has rendered, hide the layers again.
   useEffect(() => {
     if (!nextPath.current || pathname !== nextPath.current) return;
 
-    const showPage = async () => {
-      // Reset the transition layers.
-      await animate(".page-content", { opacity: 1 }, { duration: 0 });
-      await animate(".pink-curtain", { y: "100%" }, { duration: 0 });
-      await animate(".purple-curtain", { y: "100%" }, { duration: 0 });
-      await animate(".white-curtain", { y: "100%" }, { duration: 0 });
-
-      await animate(
-        ".page-transition-overlay",
-        { opacity: 0 },
-        { duration: 0 },
-      );
-
-      nextPath.current = null;
-      isNavigating.current = false;
-      setIsTransitioning(false);
-      lenis?.start();
-    };
-
-    showPage();
-  }, [pathname, animate, lenis]);
+    resetLayers();
+    nextPath.current = null;
+    isNavigating.current = false;
+    setIsTransitioning(false);
+    lenis?.start();
+  }, [pathname, lenis, resetLayers]);
 
   return (
     <TransitionContext.Provider value={{ navigate, isTransitioning }}>
-      <div ref={scope}>
+      <div>
         <div className="page-content">{children}</div>
 
         {/* Dark overlay */}
         <div
-          className="page-transition-overlay pointer-events-none fixed inset-0 z-109 bg-black"
+          ref={overlay}
+          className="pointer-events-none fixed inset-0 z-109 bg-black"
           style={{ opacity: 0 }}
         />
 
         {/* First random colour */}
         <div
-          className="pink-curtain pointer-events-none fixed inset-0 z-110"
+          ref={firstCurtain}
+          className="pointer-events-none fixed inset-0 z-110"
           style={{
             transform: "translateY(100%)",
             backgroundColor: CURTAIN_COLORS[0],
@@ -177,7 +164,8 @@ export default function PageTransitionProvider({
 
         {/* Second random colour */}
         <div
-          className="purple-curtain pointer-events-none fixed inset-0 z-111"
+          ref={secondCurtain}
+          className="pointer-events-none fixed inset-0 z-111"
           style={{
             transform: "translateY(100%)",
             backgroundColor: CURTAIN_COLORS[1],
@@ -186,7 +174,8 @@ export default function PageTransitionProvider({
 
         {/* Permanent white curtain */}
         <div
-          className="white-curtain pointer-events-none fixed inset-0 z-112 bg-white"
+          ref={whiteCurtain}
+          className="pointer-events-none fixed inset-0 z-112 bg-white"
           style={{ transform: "translateY(100%)" }}
         />
       </div>

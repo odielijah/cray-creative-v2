@@ -6,6 +6,7 @@ import ParallaxImage from "@/app/(marketing)/components/shared/parallax-image";
 import { ChevronsDown } from "lucide-react";
 import { works } from "@/app/(marketing)/constants/works";
 import TransitionLink from "../../components/shared/transition-link";
+import Copy from "../../components/shared/copy";
 
 const content = works;
 
@@ -51,11 +52,17 @@ const Work = () => {
     hidden: { y: reduceMotion ? 0 : "110%" },
     visible: {
       y: 0,
-      transition: { duration: reduceMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] as const },
+      transition: {
+        duration: reduceMotion ? 0 : 0.7,
+        ease: [0.22, 1, 0.36, 1] as const,
+      },
     },
     exit: {
       y: reduceMotion ? 0 : "110%",
-      transition: { duration: reduceMotion ? 0 : 0.35, ease: [0.4, 0, 1, 1] as const },
+      transition: {
+        duration: reduceMotion ? 0 : 0.35,
+        ease: [0.4, 0, 1, 1] as const,
+      },
     },
   };
 
@@ -67,66 +74,82 @@ const Work = () => {
   return (
     <div className="relative pb-15 md:pb-40 flex flex-col gap-5">
       <div className="flex flex-col gap-8 mb-15">
-        <h1 className="flex shrink-0 flex-col header-text translate-y-[0.08em] text-[clamp(4.5rem,24vw,14rem)]">
-          <span>Our</span>
-          <span className="whitespace-nowrap">
-            Wor<span className="inline-block -scale-x-100 ml-[0.02em]">k</span>
-          </span>
-        </h1>
-        <p className="text-lg md:ml-[50%] md:max-w-160 md:text-xl lg:ml-auto">
-          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Unde,
-          temporibus dolorum nostrum sit doloribus nam scum. Odit, autem
-          doloribus delectus?
-        </p>
+        <Copy delay={0.1} animateOnScroll>
+          <h1 className="flex shrink-0 flex-col header-text translate-y-[0.08em] text-[clamp(4.5rem,24vw,14rem)]">
+            <span>Our</span>
+            <span className="whitespace-nowrap">
+              Wor
+              <span className="inline-block -scale-x-100 ml-[0.02em]">k</span>
+            </span>
+          </h1>
+        </Copy>
+
+        <Copy delay={0.2} animateOnScroll>
+          <p className="text-lg md:ml-[50%] md:max-w-160 md:text-xl lg:ml-auto">
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Unde,
+            temporibus dolorum nostrum sit doloribus nam scum. Odit, autem
+            doloribus delectus?
+          </p>
+        </Copy>
       </div>
 
-      <h2 className="text-3xl font-bold">2020 - Present</h2>
+      <Copy delay={0.3} animateOnScroll>
+        <h2 className="text-3xl font-bold">2020 - Present</h2>
+      </Copy>
+
       <div className="bg-black/10 h-px my-5" />
 
       <div className="grid grid-cols-2 gap-x-6 justify-center mb-10 md:mb-15 text-[clamp(0.8125rem,4vw,1rem)] md:text-lg">
-        <div>
-          <button
-            className="flex items-center gap-1.5 whitespace-nowrap cursor-pointer md:gap-4"
-            onClick={() =>
-              document.getElementById("work-grid")?.scrollIntoView({
-                behavior: "smooth",
-              })
-            }
-          >
-            Scroll to Explore
-            <ChevronsDown className="size-4 mt-1 md:size-5" strokeWidth={1.5} />
-          </button>
-        </div>
-
-        <div>
-          <button
-            className="flex items-center gap-1.5 whitespace-nowrap cursor-pointer md:gap-4"
-            aria-expanded={openDropdown}
-            onClick={() => setOpenDropdown((prev) => !prev)}
-          >
-            Categories
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.5}
-              strokeLinecap="round"
-              className="size-4 mt-1 md:size-5"
-              aria-hidden
+        <Copy delay={0.4} animateOnScroll={false}>
+          <div>
+            <button
+              className="flex items-center gap-1.5 whitespace-nowrap cursor-pointer md:gap-4"
+              onClick={() =>
+                document.getElementById("work-grid")?.scrollIntoView({
+                  behavior: "smooth",
+                })
+              }
             >
-              <motion.path
-                initial={false}
-                animate={{ d: openDropdown ? "M6 6 L18 18" : "M6 9 L12 15" }}
-                transition={iconTransition}
+              Scroll to Explore
+              <ChevronsDown
+                className="size-4 mt-1 md:size-5"
+                strokeWidth={1.5}
               />
-              <motion.path
-                initial={false}
-                animate={{ d: openDropdown ? "M18 6 L6 18" : "M18 9 L12 15" }}
-                transition={iconTransition}
-              />
-            </svg>
-          </button>
-        </div>
+            </button>
+          </div>
+        </Copy>
+
+        <Copy delay={0.5} animateOnScroll={false}>
+          <div>
+            <button
+              className="flex items-center gap-1.5 whitespace-nowrap cursor-pointer md:gap-4"
+              aria-expanded={openDropdown}
+              onClick={() => setOpenDropdown((prev) => !prev)}
+            >
+              Categories
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                strokeLinecap="round"
+                className="size-4 mt-1 md:size-5"
+                aria-hidden
+              >
+                <motion.path
+                  initial={false}
+                  animate={{ d: openDropdown ? "M6 6 L18 18" : "M6 9 L12 15" }}
+                  transition={iconTransition}
+                />
+                <motion.path
+                  initial={false}
+                  animate={{ d: openDropdown ? "M18 6 L6 18" : "M18 9 L12 15" }}
+                  transition={iconTransition}
+                />
+              </svg>
+            </button>
+          </div>
+        </Copy>
 
         <AnimatePresence initial={false}>
           {openDropdown && (
@@ -195,10 +218,6 @@ const Work = () => {
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              <span className="pb-3 flex justify-start">
-                {String(item.id).padStart(2, "0")}
-              </span>
-
               <TransitionLink
                 href={`/work/${item.id}`}
                 className="group relative block aspect-4/5 overflow-hidden cursor-pointer"

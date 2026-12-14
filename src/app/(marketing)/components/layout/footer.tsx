@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import {
   RiInstagramFill,
   RiTwitterFill,
@@ -8,6 +7,7 @@ import {
 } from "@remixicon/react";
 import { ArrowUpRight, ChevronsUp } from "lucide-react";
 import TransitionLink from "../shared/transition-link";
+import Copy from "../shared/copy";
 
 type FooterLink = { label: string; href: string };
 
@@ -45,15 +45,17 @@ const scrollToTop = () => {
 };
 
 const LinkList = ({ links }: { links: FooterLink[] }) => (
-  <ul className="flex flex-col">
-    {links.map(({ label, href }) => (
-      <li key={label}>
-        <TransitionLink href={href} className="">
-          {label}
-        </TransitionLink>
-      </li>
-    ))}
-  </ul>
+  <Copy delay={0.2}>
+    <ul className="flex flex-col">
+      {links.map(({ label, href }) => (
+        <li key={label}>
+          <TransitionLink href={href} className="">
+            {label}
+          </TransitionLink>
+        </li>
+      ))}
+    </ul>
+  </Copy>
 );
 
 const leftGapEm = (letter: string, font: CSSStyleDeclaration) => {
@@ -108,17 +110,19 @@ const Footer = () => {
           <div className="flex flex-col gap-16 md:col-span-4">
             <h1 className="text-[28px] sm:text-4xl sm:max-w-md md:text-[50px] md:max-w-lg leading-[0.9] tracking-[-0.02em] font-bold">
               <TransitionLink href="/contact" className="footer-cta">
-                <span className="footer-cta-text">
-                  Let&apos;s work on something{" "}
-                  <span className="inline-block whitespace-nowrap">
-                    together
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="footer-cta-icon"
-                      strokeWidth={2.5}
-                    />
+                <Copy>
+                  <span className="footer-cta-text">
+                    Let&apos;s work on something{" "}
+                    <span className="inline-block whitespace-nowrap">
+                      together
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="footer-cta-icon"
+                        strokeWidth={2.5}
+                      />
+                    </span>
                   </span>
-                </span>
+                </Copy>
               </TransitionLink>
             </h1>
 
@@ -139,31 +143,36 @@ const Footer = () => {
         <div className="mt-16 md:mt-auto pt-8 md:pt-16 flex flex-col w-full overflow-visible">
           {/* Navigation and socials */}
           <div className="flex flex-col gap-5 mb-4 md:flex-row md:justify-between md:items-center">
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="hidden sm:flex items-center gap-3 w-fit cursor-pointer text-sm md:text-lg"
-            >
-              Scroll back to top
-              <ChevronsUp className="w-4 h-4" strokeWidth={1.5} />
-            </button>
+            <Copy delay={0.3}>
+              <button
+                type="button"
+                onClick={scrollToTop}
+                className="hidden sm:flex items-center gap-3 w-fit cursor-pointer text-sm md:text-lg"
+              >
+                Scroll back to top
+                <ChevronsUp className="w-4 h-4" strokeWidth={1.5} />
+              </button>
+            </Copy>
 
             <div className="flex items-center gap-6 text-sm md:text-lg">
               {socialLinks.map(({ label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="capitalize hover:opacity-70 transition-opacity"
-                >
-                  {label}
-                </a>
+                <Copy key={label} delay={0.4}>
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="capitalize hover:opacity-70 transition-opacity"
+                  >
+                    {label}
+                  </a>
+                </Copy>
               ))}
             </div>
           </div>
 
           {/* Wordmark */}
+
           <h1
             ref={wordmarkRef}
             aria-hidden="true"
@@ -178,7 +187,9 @@ const Footer = () => {
 
           {/* Copyright */}
           <div className="flex justify-end mb-4 text-sm md:text-lg">
-            <span>2026 &copy; Cray Creative. All rights reserved.</span>
+            <Copy delay={0.5} animateOnScroll={false}>
+              <span>2026 &copy; Cray Creative. All rights reserved.</span>
+            </Copy>
           </div>
         </div>
       </div>
