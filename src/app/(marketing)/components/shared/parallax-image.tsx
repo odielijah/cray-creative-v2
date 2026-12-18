@@ -16,6 +16,7 @@ type ParallaxImageProps = {
   /** How far the image drifts, as a % of the frame height in each direction. */
   strength?: number;
   className?: string;
+  priority?: boolean;
 };
 
 /**
@@ -28,6 +29,7 @@ const ParallaxImage = ({
   sizes,
   strength = 10,
   className = "",
+  priority = true,
 }: ParallaxImageProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -59,6 +61,7 @@ const ParallaxImage = ({
           fill
           sizes={sizes}
           className={`object-cover ${className}`}
+          loading={priority ? "eager" : "lazy"}
         />
       </motion.div>
     </div>

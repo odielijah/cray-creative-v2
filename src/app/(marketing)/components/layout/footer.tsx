@@ -8,6 +8,10 @@ import {
 import { ArrowUpRight, ChevronsUp } from "lucide-react";
 import TransitionLink from "../shared/transition-link";
 import Copy from "../shared/copy";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { motion, useReducedMotion } from "framer-motion";
+import RevealButton from "@/app/(marketing)/components/shared/reveal-button";
 
 type FooterLink = { label: string; href: string };
 
@@ -67,8 +71,34 @@ const leftGapEm = (letter: string, font: CSSStyleDeclaration) => {
 };
 
 const Footer = () => {
+  const reduceMotion = useReducedMotion();
   const wordmarkRef = useRef<HTMLHeadingElement>(null);
   const wordmarkTextRef = useRef<HTMLSpanElement>(null);
+
+  useGSAP(
+    () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: wordmarkRef.current,
+          start: "top 90%",
+          once: true,
+        },
+      });
+
+      tl.fromTo(
+        wordmarkTextRef.current,
+        {
+          yPercent: 110,
+        },
+        {
+          yPercent: 0,
+          duration: 1.2,
+          ease: "power4.out",
+        },
+      );
+    },
+    { scope: wordmarkRef },
+  );
 
   useEffect(() => {
     const wordmark = wordmarkRef.current;
@@ -126,7 +156,18 @@ const Footer = () => {
               </TransitionLink>
             </h1>
 
-            <div className="grid grid-cols-1 gap-12 border-t border-white/30 pt-10 text-lg md:grid-cols-2">
+            <motion.div
+              className="h-px my-5 bg-white/30"
+              initial={{ width: "0%" }}
+              whileInView={{ width: "100%" }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{
+                duration: reduceMotion ? 0 : 1.4,
+                ease: [0.76, 0, 0.24, 1],
+              }}
+            />
+
+            <div className="grid grid-cols-1 gap-12 pt-10 text-lg md:grid-cols-2">
               <div className="footer-section md:col-start-2">
                 <div className="grid grid-cols-3">
                   {sitemapColumns.map((column, i) => (
@@ -143,16 +184,22 @@ const Footer = () => {
         <div className="mt-16 md:mt-auto pt-8 md:pt-16 flex flex-col w-full overflow-visible">
           {/* Navigation and socials */}
           <div className="flex flex-col gap-5 mb-4 md:flex-row md:justify-between md:items-center">
-            <Copy delay={0.3}>
-              <button
-                type="button"
-                onClick={scrollToTop}
-                className="hidden sm:flex items-center gap-3 w-fit cursor-pointer text-sm md:text-lg"
-              >
-                Scroll back to top
-                <ChevronsUp className="w-4 h-4" strokeWidth={1.5} />
-              </button>
-            </Copy>
+            <motion.button
+              type="button"
+              initial={{ y: reduceMotion ? 0 : "110%" }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.9,
+                delay: reduceMotion ? 0 : 0.6,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              onClick={scrollToTop}
+              className="hidden sm:flex items-center gap-3 w-fit cursor-pointer text-sm md:text-lg"
+            >
+              Scroll back to top
+              <ChevronsUp className="w-4 h-4" strokeWidth={1.5} />
+            </motion.button>
 
             <div className="flex items-center gap-6 text-sm md:text-lg">
               {socialLinks.map(({ label, href }) => (
@@ -172,11 +219,10 @@ const Footer = () => {
           </div>
 
           {/* Wordmark */}
-
           <h1
             ref={wordmarkRef}
             aria-hidden="true"
-            className="footer-wordmark w-full text-center"
+            className="footer-wordmark w-full text-center overflow-hidden"
           >
             <span ref={wordmarkTextRef} className="inline-block">
               C<span className="footer-wordmark-flip mr-[-0.02em]">r</span>

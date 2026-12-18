@@ -1,12 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  type Variants,
+} from "framer-motion";
 import ParallaxImage from "@/app/(marketing)/components/shared/parallax-image";
 import { ChevronsDown } from "lucide-react";
 import { works } from "@/app/(marketing)/constants/works";
 import TransitionLink from "../../components/shared/transition-link";
 import Copy from "../../components/shared/copy";
+import RevealButton from "@/app/(marketing)/components/shared/reveal-button";
 
 const content = works;
 
@@ -25,6 +31,7 @@ const Work = () => {
     duration: reduceMotion ? 0 : 0.5,
     ease: [0.65, 0, 0.35, 1] as const,
   };
+
   const dropdownVariants = {
     hidden: { height: 0 },
     visible: {
@@ -66,6 +73,35 @@ const Work = () => {
     },
   };
 
+  // Grid card: fades and rises. `custom` is the column position (0, 1, 2),
+  // which staggers cards in the same row left to right.
+  const cardVariants: Variants = {
+    hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 50 },
+    visible: (column: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: reduceMotion ? 0 : 0.8,
+        delay: reduceMotion ? 0 : column * 0.1,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    }),
+  };
+
+  const imageVariants: Variants = {
+    hidden: {
+      clipPath: reduceMotion ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)",
+    },
+    visible: (column: number) => ({
+      clipPath: "inset(0% 0% 0% 0%)",
+      transition: {
+        duration: reduceMotion ? 0 : 1.1,
+        delay: reduceMotion ? 0 : column * 0.1 + 0.1,
+        ease: [0.76, 0, 0.24, 1],
+      },
+    }),
+  };
+
   const filteredContent =
     activeCategory === "All Work"
       ? content
@@ -97,59 +133,67 @@ const Work = () => {
         <h2 className="text-3xl font-bold">2020 - Present</h2>
       </Copy>
 
-      <div className="bg-black/10 h-px my-5" />
+      <motion.div
+        className="h-px my-5 bg-black/10"
+        initial={{ width: "0%" }}
+        whileInView={{ width: "100%" }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{
+          duration: reduceMotion ? 0 : 1.4,
+          ease: [0.76, 0, 0.24, 1],
+        }}
+      />
 
       <div className="grid grid-cols-2 gap-x-6 justify-center mb-10 md:mb-15 text-[clamp(0.8125rem,4vw,1rem)] md:text-lg">
-        <Copy delay={0.4} animateOnScroll={false}>
-          <div>
-            <button
+        <div className="overflow-hidden pb-1">
+          <div className="overflow-hidden">
+          <RevealButton delay={0.6}>
+            <motion.button
               className="flex items-center gap-1.5 whitespace-nowrap cursor-pointer md:gap-4"
               onClick={() =>
                 document.getElementById("work-grid")?.scrollIntoView({
                   behavior: "smooth",
                 })
-              }
-            >
-              Scroll to Explore
-              <ChevronsDown
-                className="size-4 mt-1 md:size-5"
-                strokeWidth={1.5}
-              />
-            </button>
+            }
+          >
+            Scroll to Explore
+            <ChevronsDown className="size-4 mt-1 md:size-5" strokeWidth={1.5} />
+          </motion.button>
+          </RevealButton>
           </div>
-        </Copy>
+        </div>
 
-        <Copy delay={0.5} animateOnScroll={false}>
-          <div>
-            <button
-              className="flex items-center gap-1.5 whitespace-nowrap cursor-pointer md:gap-4"
-              aria-expanded={openDropdown}
-              onClick={() => setOpenDropdown((prev) => !prev)}
+        <div className="overflow-hidden pb-1">
+          <RevealButton delay={0.7}>
+            <motion.button
+            className="flex items-center gap-1.5 whitespace-nowrap cursor-pointer md:gap-4"
+            aria-expanded={openDropdown}
+            onClick={() => setOpenDropdown((prev) => !prev)}
+          >
+            Categories
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.5}
+              strokeLinecap="round"
+              className="size-4 mt-1 md:size-5"
+              aria-hidden
             >
-              Categories
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.5}
-                strokeLinecap="round"
-                className="size-4 mt-1 md:size-5"
-                aria-hidden
-              >
-                <motion.path
-                  initial={false}
-                  animate={{ d: openDropdown ? "M6 6 L18 18" : "M6 9 L12 15" }}
-                  transition={iconTransition}
-                />
-                <motion.path
-                  initial={false}
-                  animate={{ d: openDropdown ? "M18 6 L6 18" : "M18 9 L12 15" }}
-                  transition={iconTransition}
-                />
-              </svg>
-            </button>
-          </div>
-        </Copy>
+              <motion.path
+                initial={false}
+                animate={{ d: openDropdown ? "M6 6 L18 18" : "M6 9 L12 15" }}
+                transition={iconTransition}
+              />
+              <motion.path
+                initial={false}
+                animate={{ d: openDropdown ? "M18 6 L6 18" : "M18 9 L12 15" }}
+                transition={iconTransition}
+              />
+            </svg>
+          </motion.button>
+          </RevealButton>
+        </div>
 
         <AnimatePresence initial={false}>
           {openDropdown && (
@@ -205,19 +249,16 @@ const Work = () => {
         id="work-grid"
         className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-10 md:gap-x-6"
       >
-        <AnimatePresence initial={false}>
-          {filteredContent.map((item, index) => (
-            <motion.div
-              key={`${activeCategory}-${item.id}`}
-              className="group"
-              initial={{ opacity: 0, y: reduceMotion ? 0 : 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reduceMotion ? 0 : 0.6,
-                delay: reduceMotion ? 0 : Math.min(index, 8) * 0.05,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
+        {filteredContent.map((item, index) => (
+          <motion.div
+            key={`${activeCategory}-${item.id}`}
+            className="group"
+            variants={cardVariants}
+            custom={index % 3}
+            initial="hidden"
+            animate="visible"
+          >
+            <motion.div variants={imageVariants} custom={index % 3}>
               <TransitionLink
                 href={`/work/${item.id}`}
                 className="group relative block aspect-4/5 overflow-hidden cursor-pointer"
@@ -229,14 +270,14 @@ const Work = () => {
                   className="transition-transform duration-500 ease-out group-hover:scale-110"
                 />
               </TransitionLink>
-
-              <div className="flex flex-col pt-3 text-sm md:flex-row md:items-center md:justify-between md:gap-4 md:text-base">
-                <span>{item.title}</span>
-                <h3 className="text-foreground/50">{item.category}</h3>
-              </div>
             </motion.div>
-          ))}
-        </AnimatePresence>
+
+            <div className="flex flex-col pt-3 text-sm md:flex-row md:items-center md:justify-between md:gap-4 md:text-base">
+              <span>{item.title}</span>
+              <h3 className="text-foreground/50">{item.category}</h3>
+            </div>
+          </motion.div>
+        ))}
       </div>
     </div>
   );

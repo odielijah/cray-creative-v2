@@ -46,6 +46,10 @@ export default function Copy({
           mask: "lines",
           linesClass: "line++",
         });
+
+        split.masks?.forEach((mask) => {
+          (mask as HTMLElement).style.overflowClipMargin = "0.15em";
+        });
         splitRef.current.push(split);
 
         const computedStyle = window.getComputedStyle(element);

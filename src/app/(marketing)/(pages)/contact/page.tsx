@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import Copy from "@/app/(marketing)/components/shared/copy";
 
 const EMAIL = "greetings@cray.com";
 
@@ -53,15 +54,11 @@ const Contact = () => {
   return (
     <div className="flex min-h-[calc(100svh-7.5rem)] flex-col justify-center max-w-page mx-auto pb-16">
       <section>
-        {/* Heading */}
-        <motion.h1
-          variants={variants}
-          initial="hidden"
-          animate="visible"
-          className="header-text mb-10 translate-y-[-0.04em] whitespace-nowrap text-[clamp(4.5rem,24vw,24rem)] md:mb-20"
-        >
-          say hello.
-        </motion.h1>
+        <Copy animateOnScroll={false}>
+          <h1 className="header-text mb-10 translate-y-[-0.04em] whitespace-nowrap text-[clamp(4.5rem,24vw,24rem)] md:mb-20">
+            say hello.
+          </h1>
+        </Copy>
 
         <motion.div
           variants={containerVariants}
@@ -74,49 +71,50 @@ const Contact = () => {
             variants={containerVariants}
             className="flex flex-col items-start"
           >
-            <motion.p
-              variants={variants}
-              className="text-lg text-foreground/60"
-            >
-              Prefer to write directly?
-            </motion.p>
+            <Copy delay={0.2}>
+              <p className="text-lg text-foreground/60">
+                Prefer to write directly?
+              </p>
+            </Copy>
 
-            <motion.a
-              variants={variants}
-              href={`mailto:${EMAIL}`}
-              className="underline-reveal-trigger w-fit text-[clamp(2rem,4.4vw,4rem)] font-bold pb-6 leading-[0.95] tracking-tighter"
-            >
-              <span className="underline-reveal underline-shown underline-twice">
-                {EMAIL.split("@")[0]}
-              </span>
-              <br />
-              <span className="underline-reveal underline-shown underline-twice [--underline-delay:0.12s]">
-                @{EMAIL.split("@")[1]}
-              </span>
-            </motion.a>
+            <Copy delay={0.3}>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="underline-reveal-trigger w-fit text-[clamp(2rem,4.4vw,4rem)] font-bold pb-6 leading-[0.9] tracking-tighter"
+              >
+                <span className="underline-reveal underline-shown underline-twice">
+                  {EMAIL.split("@")[0]}
+                </span>
+                <br />
+                <span className="underline-reveal underline-shown underline-twice [--underline-delay:0.12s]">
+                  @{EMAIL.split("@")[1]}
+                </span>
+              </a>
+            </Copy>
 
-            <motion.ul
-              variants={variants}
-              className="flex flex-wrap items-center gap-y-2 text-lg text-foreground/50"
-            >
+            <ul className="flex flex-wrap items-center gap-y-2 text-lg text-foreground/50">
               {SOCIALS.map(({ label, href }, i) => (
                 <li key={label} className="flex items-center">
                   {i > 0 && (
-                    <span className="mx-4" aria-hidden="true">
-                      |
-                    </span>
+                    <Copy animateOnScroll={false} delay={0.3}>
+                      <span className="mx-4" aria-hidden="true">
+                        |
+                      </span>
+                    </Copy>
                   )}
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-foreground"
-                  >
-                    {label}
-                  </a>
+                  <Copy animateOnScroll={false} delay={0.4}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="transition-colors hover:text-foreground"
+                    >
+                      {label}
+                    </a>
+                  </Copy>
                 </li>
               ))}
-            </motion.ul>
+            </ul>
           </motion.div>
 
           {/* Contact form */}
@@ -128,11 +126,7 @@ const Contact = () => {
               { name: "name", type: "text", placeholder: "Name" },
               { name: "email", type: "email", placeholder: "Email" },
             ].map(({ name, type, placeholder }) => (
-              <motion.label
-                key={name}
-                variants={variants}
-                className={label}
-              >
+              <motion.label key={name} variants={variants} className={label}>
                 <input
                   type={type}
                   name={name}

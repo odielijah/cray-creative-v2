@@ -4,6 +4,9 @@ import NextProjectLink from "@/app/(marketing)/components/shared/next-project-li
 import ParallaxImage from "@/app/(marketing)/components/shared/parallax-image";
 import { getWork, works } from "@/app/(marketing)/constants/works";
 import TransitionLink from "@/app/(marketing)/components/shared/transition-link";
+import Copy from "@/app/(marketing)/components/shared/copy";
+
+import RevealButton from "@/app/(marketing)/components/shared/reveal-button";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -50,20 +53,24 @@ const WorkDetail = async ({ params }: Props) => {
 
   return (
     <article className="pb-15 md:pb-40">
-      <TransitionLink
-        href="/work"
-        className="group inline-flex items-center gap-2 text-lg tracking-wide text-foreground/50"
-      >
-        <ArrowLeft
-          className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-x-1 motion-reduce:transition-none"
-          strokeWidth={2}
-        />
-        Back to projects
-      </TransitionLink>
+      <RevealButton>
+        <TransitionLink
+          href="/work"
+          className="group inline-flex items-center gap-2 text-lg tracking-wide text-foreground/50"
+        >
+          <ArrowLeft
+            className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-x-1 motion-reduce:transition-none"
+            strokeWidth={2}
+          />
+          Back to projects
+        </TransitionLink>
+      </RevealButton>
 
-      <h1 className="header-text mt-12 mb-10 translate-y-[0.08em] text-[clamp(4.5rem,24vw,14rem)] md:mt-16 md:mb-14">
-        {work.title}
-      </h1>
+      <Copy>
+        <h1 className="header-text mt-12 mb-10 translate-y-[0.08em] text-[clamp(4.5rem,24vw,14rem)] md:mt-16 md:mb-14">
+          {work.title}
+        </h1>
+      </Copy>
 
       <div className="relative aspect-4/5 overflow-hidden md:aspect-video">
         <ParallaxImage
