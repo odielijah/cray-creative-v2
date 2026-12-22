@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Barlow, Bebas_Neue } from "next/font/google";
+import { Barlow, Bebas_Neue, Sora, Google_Sans } from "next/font/google";
 import SplashScreen from "@/app/(marketing)/components/shared/splash-screen";
 import CustomCursor from "@/app/(marketing)/components/shared/custom-cursor";
 import "./globals.css";
@@ -28,8 +28,22 @@ const barlow = Barlow({
   style: ["normal", "italic"],
 });
 
+const sora = Sora({
+  variable: "--font-sora",
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700"],
+  style: ["normal"],
+});
+
+const google_sans = Google_Sans({
+  variable: "--font-google-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal"],
+});
+
 export const metadata: Metadata = {
-  title: "CRAY CREATIVE",
+  title: "Cray Creative",
   description:
     "Cray Creative is a creative agency that helps businesses grow and succeed.",
 };
@@ -38,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${mango_grotesque_regular.variable} ${mango_grotesque_semibold.variable} ${bebas_neue.variable} ${barlow.variable} h-full antialiased`}
+      className={`${mango_grotesque_regular.variable} ${mango_grotesque_semibold.variable} ${bebas_neue.variable} ${barlow.variable} ${sora.variable}  ${google_sans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <SplashScreen>{children}</SplashScreen>

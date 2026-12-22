@@ -1,7 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 type Props = {
   children: ReactNode;
@@ -12,22 +16,33 @@ type Props = {
 export default function RevealButton({
   children,
   delay = 0,
-  className,
+  className = "",
 }: Props) {
-  const reduceMotion = useReducedMotion();
+  const mask = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(content.current, {
+          yPercent: 100,
+          duration: 1,
+          delay,
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: mask.current,
+            start: "top bottom",
+            once: true,
+          },
+        });
+      });
+    },
+    { scope: mask, dependencies: [delay] },
+  );
 
   return (
-    <motion.div
-      className={className}
-      initial={{ y: reduceMotion ? 0 : "110%" }}
-      animate={{ y: 0 }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.9,
-        delay: reduceMotion ? 0 : delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-    >
-      {children}
-    </motion.div>
+    <div ref={mask} className={`overflow-hidden ${className}`}>
+      <div ref={content}>{children}</div>
+    </div>
   );
 }

@@ -3,7 +3,7 @@ import {
   sliderConfig,
   slideSrc,
   slideTitle,
-} from "@/app/(marketing)/config/slider-config";
+} from "@/app/(marketing)/(pages)/home/slider-config";
 
 export function useInfiniteSlider() {
   const sliderRef = useRef<HTMLElement>(null);

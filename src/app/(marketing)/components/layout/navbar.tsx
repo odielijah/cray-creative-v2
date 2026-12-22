@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import TransitionLink from "@/app/(marketing)/components/shared/transition-link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLenis } from "lenis/react";
-import { Menu, X } from "lucide-react";
 import Logo from "@/app/(marketing)/components/shared/logo";
 
 const logoSize = "h-11 w-auto";
@@ -25,33 +24,50 @@ export function RightLinks() {
 
   return (
     <div className="hidden items-center justify-end gap-9 md:flex">
-      {rightLinksData.map((link) => (
-        <TransitionLink
-          key={link.href}
-          href={link.href}
-          aria-current={isActive(pathname, link.href) ? "page" : undefined}
-          className="pointer-events-auto aria-[current=page]:italic"
-        >
-          {link.label}
-        </TransitionLink>
-      ))}
+      {rightLinksData.map((link) => {
+        const active = isActive(pathname, link.href);
+        const layer =
+          "col-start-1 row-start-1 text-center transition-opacity duration-500 ease-in-out motion-reduce:transition-none";
+
+        return (
+          <TransitionLink
+            key={link.href}
+            href={link.href}
+            aria-current={active ? "page" : undefined}
+            className="pointer-events-auto"
+          >
+            <span className="grid">
+              <span
+                className={`${layer} ${active ? "opacity-0" : "opacity-100"}`}
+              >
+                {link.label}
+              </span>
+              <span
+                aria-hidden="true"
+                className={`${layer} italic ${active ? "opacity-100" : "opacity-0"}`}
+              >
+                {link.label}
+              </span>
+            </span>
+          </TransitionLink>
+        );
+      })}
     </div>
   );
 }
-
 const MobileMenu = ({ onClose }: { onClose: () => void }) => {
   const pathname = usePathname();
 
   return (
     <motion.div
       id="mobile-menu"
-      className="fixed inset-0 z-98 flex flex-col justify-center bg-background px-6 md:hidden"
+      className="fixed inset-0 z-98  flex items-center justify-center bg-background px-3 md:hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <nav className="flex flex-col items-center gap-2">
+      <nav className="flex w-fit flex-col gap-2">
         {rightLinksData.map((link, index) => (
           <motion.div
             key={link.href}
@@ -67,7 +83,7 @@ const MobileMenu = ({ onClose }: { onClose: () => void }) => {
               href={link.href}
               onClick={onClose}
               aria-current={isActive(pathname, link.href) ? "page" : undefined}
-              className="block font-heading text-7xl uppercase leading-[0.85] aria-[current=page]:text-pink-500"
+              className="block text-6xl tracking-[-0.03em] leading-[0.85] aria-[current=page]:italic"
             >
               {link.label}
             </TransitionLink>
@@ -116,7 +132,7 @@ export default function Navbar() {
   return (
     <>
       <header className="pointer-events-none fixed z-120 flex min-h-14 w-full items-center py-5 text-white mix-blend-difference">
-        <nav className="flex w-full items-center justify-between px-4 md:px-6">
+        <nav className="flex w-full items-center justify-between px-3 md:px-5">
           <div className="flex items-center justify-start gap-[5vw]">
             <div className="invisible w-13" aria-hidden>
               <Logo className={logoSize} />
@@ -131,19 +147,31 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="pointer-events-auto -m-2 p-2 md:hidden"
+            className="pointer-events-auto relative h-7 w-7 md:hidden"
           >
-            {menuOpen ? (
-              <X className="h-7 w-7" strokeWidth={1.5} />
-            ) : (
-              <Menu className="h-7 w-7" strokeWidth={1.5} />
-            )}
+            {[
+              menuOpen
+                ? "left-[14px] h-[1.5px] w-[22px] rotate-45"
+                : "left-[5px] h-[5px] w-[5px]",
+              menuOpen
+                ? "left-[14px] h-0 w-0 opacity-0"
+                : "left-[14px] h-[5px] w-[5px]",
+              menuOpen
+                ? "left-[14px] h-[1.5px] w-[22px] -rotate-45"
+                : "left-[23px] h-[5px] w-[5px]",
+            ].map((state, index) => (
+              <span
+                key={index}
+                aria-hidden="true"
+                className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${state}`}
+              />
+            ))}
           </button>
         </nav>
       </header>
 
       <div className="pointer-events-none fixed inset-x-0 top-0 z-121">
-        <div className="flex min-h-14 w-full items-center px-6 py-5">
+        <div className="flex min-h-14 w-full items-center px-3 md:px-5 py-5">
           <TransitionLink
             href="/"
             onClick={closeMenu}

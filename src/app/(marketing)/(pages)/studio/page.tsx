@@ -1,125 +1,73 @@
 import ParallaxImage from "@/app/(marketing)/components/shared/parallax-image";
-import ServicesList, {
-  type Service,
-} from "@/app/(marketing)/components/studio/services-list";
-import TeamWeb, {
-  type TeamMember,
-} from "@/app/(marketing)/components/studio/team-web";
+import ServicesList from "@/app/(marketing)/(pages)/studio/services-list";
+import TeamWeb from "@/app/(marketing)/(pages)/studio/team-web";
+import { services, stats, team } from "./data";
+import Copy from "@/app/(marketing)/components/shared/copy";
+import RevealImage from "@/app/(marketing)/components/shared/reveal-image";
+import CountUp from "@/app/(marketing)/components/shared/count-up";
+import ScrollRevealText from "../../components/shared/scroll-reveal-text";
 
-export const metadata = { title: "Studio — Cray Creative" };
-
-
-const services: Service[] = [
-  {
-    name: "Branding",
-    description: "Names, logos and visual identities that hold up everywhere.",
-    image: "/images/slide-2.webp",
-  },
-  {
-    name: "Web Design",
-    description:
-      "Websites and digital products that feel as good as they look.",
-    image: "/images/slide-3.webp",
-  },
-  {
-    name: "Photography",
-    description:
-      "Campaign, editorial and product shoots, in studio or on location.",
-    image: "/images/slide-4.webp",
-  },
-];
-
-const stats = [
-  { value: "2020", label: "Founded" },
-  { value: "60+", label: "Projects delivered" },
-  { value: "25", label: "Brands we've worked with" },
-  { value: "8", label: "People in the studio" },
-];
-
-const team: TeamMember[] = [
-  {
-    name: "Famimi",
-    role: "Creative Director",
-    src: "/images/team/member-1.png",
-    color: "#f4c95d",
-  },
-  {
-    name: "Adams",
-    role: "Content Creator",
-    src: "/images/team/member-2.png",
-    color: "#f28b82",
-  },
-  {
-    name: "Tek",
-    role: "Designer",
-    src: "/images/team/member-3.png",
-    color: "#8ab4f8",
-  },
-  {
-    name: "Amara",
-    role: "Photographer",
-    src: "/images/team/member-4.png",
-    color: "#c58af9",
-  },
-  {
-    name: "Titi",
-    role: "Developer",
-    src: "/images/team/member-5.png",
-    color: "#81c995",
-  },
-  {
-    name: "Timi",
-    role: "Artist",
-    src: "/images/team/member-6.png",
-    color: "#ff9e6d",
-  },
-];
+export const metadata = {
+  title: "Studio — Cray Creative",
+  description:
+    "Meet Cray Creative, a small independent studio for branding, design, photography and film.",
+};
 
 const Studio = () => {
   return (
-    <div className="flex flex-col gap-24 pb-15 md:pb-40 md:gap-40">
+    <div className="flex flex-col gap-24 overflow-x-clip pb-15 md:pb-40 md:gap-40">
       <section>
         <div className="mx-auto mb-12 flex w-full max-w-page flex-col gap-8 md:mb-20 md:flex-row md:items-end md:justify-between">
           <h1 className="header-text flex shrink-0 flex-col translate-y-[0.08em] text-[clamp(4.5rem,24vw,14rem)]">
-            <span>The</span>
-            <span>Studio</span>
+            <Copy>
+              <span>The</span>
+              <span>Studio</span>
+            </Copy>
           </h1>
-          <p className="max-w-130 text-[clamp(1rem,0.9rem+0.6vw,1.25rem)] md:mr-10 md:mb-1">
-            Cray Creative is a small, independent studio for branding, design,
-            photography and film. We work with people who care about the details
-            as much as we do.
-          </p>
+
+          <Copy delay={0.2}>
+            <p className="max-w-130 text-[clamp(1rem,0.9rem+0.6vw,1.25rem)] md:mr-10 md:mb-1">
+              Cray Creative is a small, independent studio for branding, design,
+              photography and film. We work with people who care about the
+              details as much as we do.
+            </p>
+          </Copy>
         </div>
 
-        <div className="relative aspect-4/5 overflow-hidden md:aspect-video">
+        <RevealImage className="relative aspect-4/5 overflow-hidden md:aspect-video">
           <ParallaxImage
             src="/images/slide-1.webp"
             alt="The Cray Creative studio"
             sizes="100vw"
             strength={12}
           />
-        </div>
+        </RevealImage>
       </section>
 
       <section className="mx-auto w-full max-w-page">
-        <h2 className="max-w-[9em] font-heading text-[clamp(3.5rem,8vw,9rem)] uppercase leading-[0.82] tracking-[-0.02em]">
-          We got tired of safe work, so we stopped making it.
+        <h2 className="max-w-[9em] font-heading text-[clamp(3.5rem,8vw,9rem)] leading-[0.82] tracking-[-0.02em]">
+          <ScrollRevealText>
+            We got tired of safe work, so we stopped making it.
+          </ScrollRevealText>
         </h2>
 
-        <div className="mt-24 grid gap-10 md:mt-40 md:grid-cols-2 md:gap-7">
-          <h3 className="max-w-[10em] font-heading text-[clamp(2.25rem,1.5rem+3vw,3rem)] uppercase leading-[0.9]">
-            Small on purpose. Hands-on always. We&apos;re not small.
-          </h3>
+        <div className="mt-20 grid gap-10 md:mt-40 md:grid-cols-2 md:gap-7">
+          <Copy delay={0}>
+            <h3 className="max-w-[13em] text-[clamp(2.25rem,1.5rem+3vw,3rem)] font-medium tracking-[-0.02em] leading-none">
+              Small on purpose. Hands-on always. We are not small.
+            </h3>
+          </Copy>
+
           <div className="grid grid-cols-2 gap-x-7 gap-y-10">
             {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="border-t border-foreground/20 pt-4"
-              >
+              <div key={stat.label} className="">
                 <p className="font-heading text-[clamp(3rem,2rem+6vw,4.5rem)] leading-none">
-                  {stat.value}
+                  <CountUp value={stat.value} suffix={stat.suffix} />
                 </p>
-                <p className="mt-2 text-md md:text-lg text-foreground/50">{stat.label}</p>
+
+                <p className="mt-2 text-md md:text-lg text-foreground/50">
+                  {stat.label}
+                </p>
               </div>
             ))}
           </div>

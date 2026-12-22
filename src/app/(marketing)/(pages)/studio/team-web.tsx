@@ -34,7 +34,7 @@ const MOBILE_POINTS = [
 
 // viewBox 1600 x 900
 const DESKTOP_PATH =
-  "M 760 130 C 900 170, 980 -20, 1150 40 S 1420 120, 1330 250 S 1560 420, 1380 640 S 1050 700, 900 800 C 750 900, 560 860, 560 760 C 560 680, 660 680, 650 760 C 640 840, 420 800, 300 700 C 180 560, 420 420, 700 520 S 1150 700, 1180 420 S 900 250, 700 330 S 330 420, 230 300 C 300 150, 520 60, 760 130";
+  "M 760 130 C 800 -10, 1010 0, 1090 130 C 1180 290, 970 440, 1100 470 C 1200 495, 1260 340, 1330 250 C 1420 170, 1560 210, 1555 370 C 1550 530, 1360 610, 1240 540 C 1130 470, 1180 370, 1270 390 C 1360 410, 1390 530, 1381 640 C 1370 790, 1240 870, 1100 840 C 960 810, 870 700, 930 660 C 1000 620, 1000 760, 901 800 C 780 850, 600 840, 530 750 C 470 670, 530 610, 580 640 C 640 680, 560 770, 460 740 C 390 720, 370 660, 301 700 C 200 770, 70 720, 90 610 C 120 470, 440 560, 420 420 C 405 340, 310 270, 230 300 C 130 340, 100 440, 180 450 C 300 460, 350 220, 470 180 C 570 145, 660 190, 760 130";
 // viewBox 400 x 760
 const MOBILE_PATH =
   "M 120 50 C 260 0, 400 70, 285 140 C 200 190, 20 130, 130 230 C 220 310, 400 260, 340 380 C 290 480, 60 380, 60 470 C 60 540, 200 500, 270 530 C 360 570, 40 540, 125 620 C 190 690, 380 620, 280 710";
@@ -54,7 +54,12 @@ const TeamWeb = ({
   const reduceMotion = useReducedMotion();
   const show = inView || reduceMotion;
 
-  const line = (d: string, viewBox: string, strokeWidth: number, className: string) => (
+  const line = (
+    d: string,
+    viewBox: string,
+    strokeWidth: number,
+    className: string,
+  ) => (
     <svg
       viewBox={viewBox}
       fill="none"
@@ -109,8 +114,6 @@ const TeamWeb = ({
               className="absolute left-(--mx) top-(--my) -translate-x-1/2 -translate-y-1/2 md:left-(--x) md:top-(--y)"
             >
               <motion.div
-                title={person.name}
-                className="flex items-center gap-[0.5em] whitespace-nowrap rounded-full border border-foreground bg-background p-[0.3em] pr-[0.8em] font-heading text-[clamp(1.25rem,2.6cqw,2.75rem)] uppercase leading-none"
                 initial={{ scale: 0, opacity: 0 }}
                 animate={show ? { scale: 1, opacity: 1 } : undefined}
                 transition={
@@ -124,21 +127,25 @@ const TeamWeb = ({
                         delay: (i / team.length) * DRAW_DURATION * 0.8,
                       }
                 }
-                whileHover={{ scale: 1.06 }}
               >
-                <span
-                  className="relative block size-[1.6em] shrink-0 overflow-hidden rounded-full"
-                  style={{ backgroundColor: person.color }}
+                <div
+                  title={person.name}
+                  className="flex items-center gap-[0.5em] whitespace-nowrap rounded-full border border-foreground bg-background p-[0.3em] pr-[0.8em] font-heading text-base md:text-[clamp(1.25rem,2.6cqw,2.75rem)] uppercase leading-none transition-transform duration-200 ease-out hover:scale-106 motion-reduce:transition-none"
                 >
-                  <Image
-                    src={person.src}
-                    alt={person.name}
-                    fill
-                    sizes="80px"
-                    className="object-contain p-[12%]"
-                  />
-                </span>
-                <span className="translate-y-[0.06em]">{person.role}</span>
+                  <span
+                    className="relative block size-[1.6em] shrink-0 overflow-hidden rounded-full"
+                    style={{ backgroundColor: person.color }}
+                  >
+                    <Image
+                      src={person.src}
+                      alt={person.name}
+                      fill
+                      sizes="80px"
+                      className="object-contain p-[12%]"
+                    />
+                  </span>
+                  <span className="translate-y-[0.06em]">{person.role}</span>
+                </div>
               </motion.div>
             </li>
           );

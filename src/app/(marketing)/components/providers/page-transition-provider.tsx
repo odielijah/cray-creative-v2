@@ -77,16 +77,14 @@ export default function PageTransitionProvider({
 
   // Move every layer back to its hidden starting position.
   const resetLayers = useCallback(() => {
+    timeline.current?.kill();
     gsap.set(
       [firstCurtain.current, secondCurtain.current, whiteCurtain.current],
-      // y: 0 clears the pixel offset GSAP reads from the inline transform
-      { y: 0, yPercent: 100 },
+      { y: 0, yPercent: 100, opacity: 1 },
     );
     gsap.set(overlay.current, { opacity: 0 });
   }, []);
 
-  // Position the layers before first paint, and stop any running
-  // transition if the provider unmounts.
   useLayoutEffect(() => {
     resetLayers();
 
@@ -104,40 +102,47 @@ export default function PageTransitionProvider({
       isNavigating.current = true;
       setIsTransitioning(true);
       lenis?.stop();
+      resetLayers();
 
-      // Pick two random colours for this transition.
+      // Start loading the next page while the curtains are moving.
+      router.prefetch(href);
+
       const [firstColor, secondColor] = getRandomColors();
       gsap.set(firstCurtain.current, { backgroundColor: firstColor });
       gsap.set(secondCurtain.current, { backgroundColor: secondColor });
 
       timeline.current = gsap
         .timeline({
-          defaults: { duration: 0.3, ease: "power1.inOut" },
+          defaults: { ease: "power3.inOut" },
           onComplete: () => {
-            nextPath.current = targetPath;
+            nextPath.current = pathname; // the page we're leaving
 
-            // Navigate to the new page.
             if (replace) router.replace(href);
             else router.push(href);
           },
         })
-        .to(overlay.current, { opacity: 0.7 }) // darken the current page
-        .to(firstCurtain.current, { yPercent: 0 })
-        .to(secondCurtain.current, { yPercent: 0 })
-        .to(whiteCurtain.current, { yPercent: 0 });
+        .to(overlay.current, { opacity: 0.7, duration: 0.5 }, 0)
+        .to(firstCurtain.current, { yPercent: 0, duration: 1 }, 0)
+        .to(secondCurtain.current, { yPercent: 0, duration: 1 }, 0.15)
+        .to(whiteCurtain.current, { yPercent: 0, duration: 1 }, 0.35);
     },
-    [lenis, pathname, router],
+    [lenis, pathname, router, resetLayers],
   );
 
-  // Once the new route has rendered, hide the layers again.
-  useEffect(() => {
-    if (!nextPath.current || pathname !== nextPath.current) return;
+  // As soon as the new route renders, fade the last curtain away.
+  useLayoutEffect(() => {
+    if (!nextPath.current || pathname === nextPath.current) return;
 
-    resetLayers();
     nextPath.current = null;
     isNavigating.current = false;
     setIsTransitioning(false);
     lenis?.start();
+
+    gsap.set([firstCurtain.current, secondCurtain.current], { yPercent: 100 });
+    gsap.set(overlay.current, { opacity: 0 });
+    timeline.current = gsap
+      .timeline({ onComplete: resetLayers })
+      .to(whiteCurtain.current, { opacity: 0, duration: 0, ease: "none" });
   }, [pathname, lenis, resetLayers]);
 
   return (
@@ -175,7 +180,7 @@ export default function PageTransitionProvider({
         {/* Permanent white curtain */}
         <div
           ref={whiteCurtain}
-          className="pointer-events-none fixed inset-0 z-112 bg-white"
+          className="pointer-events-none fixed inset-0 z-112 bg-background"
           style={{ transform: "translateY(100%)" }}
         />
       </div>

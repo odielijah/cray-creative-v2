@@ -1,17 +1,11 @@
 "use client";
 import { useEffect, useRef } from "react";
-import {
-  RiInstagramFill,
-  RiTwitterFill,
-  RiLinkedinFill,
-} from "@remixicon/react";
 import { ArrowUpRight, ChevronsUp } from "lucide-react";
 import TransitionLink from "../shared/transition-link";
-import Copy from "../shared/copy";
+import RevealButton from "../shared/reveal-button";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { motion, useReducedMotion } from "framer-motion";
-import RevealButton from "@/app/(marketing)/components/shared/reveal-button";
 
 type FooterLink = { label: string; href: string };
 
@@ -33,15 +27,10 @@ const sitemapColumns: FooterLink[][] = [
 const socialLinks = [
   {
     label: "linkedin",
-    icon: RiLinkedinFill,
     href: "https://www.linkedin.com/company/detroit-talents/",
   },
-  { label: "twitter", icon: RiTwitterFill, href: "https://twitter.com/" },
-  {
-    label: "instagram",
-    icon: RiInstagramFill,
-    href: "https://www.instagram.com/detroit__paris/",
-  },
+  { label: "twitter", href: "https://twitter.com/" },
+  { label: "instagram", href: "https://www.instagram.com/detroit__paris/" },
 ];
 
 const scrollToTop = () => {
@@ -49,17 +38,15 @@ const scrollToTop = () => {
 };
 
 const LinkList = ({ links }: { links: FooterLink[] }) => (
-  <Copy delay={0.2}>
-    <ul className="flex flex-col">
-      {links.map(({ label, href }) => (
-        <li key={label}>
-          <TransitionLink href={href} className="">
-            {label}
-          </TransitionLink>
-        </li>
-      ))}
-    </ul>
-  </Copy>
+  <ul className="flex flex-col text-sm md:text-lg">
+    {links.map(({ label, href }, i) => (
+      <li key={label}>
+        <RevealButton delay={i * 0.3}>
+          <TransitionLink href={href}>{label}</TransitionLink>
+        </RevealButton>
+      </li>
+    ))}
+  </ul>
 );
 
 const leftGapEm = (letter: string, font: CSSStyleDeclaration) => {
@@ -77,23 +64,18 @@ const Footer = () => {
 
   useGSAP(
     () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: wordmarkRef.current,
-          start: "top 90%",
-          once: true,
-        },
-      });
-
-      tl.fromTo(
+      gsap.fromTo(
         wordmarkTextRef.current,
-        {
-          yPercent: 110,
-        },
+        { yPercent: 110 },
         {
           yPercent: 0,
           duration: 1.2,
           ease: "power4.out",
+          scrollTrigger: {
+            trigger: wordmarkRef.current,
+            start: "top 90%",
+            once: true,
+          },
         },
       );
     },
@@ -116,7 +98,7 @@ const Footer = () => {
 
       const widthEm = text.offsetWidth / fontSize;
       const startGap = leftGapEm("C", font);
-      const endGap = leftGapEm("E", font);
+      const endGap = leftGapEm("e", font);
 
       wordmark.style.setProperty(
         "--wordmark-width-em",
@@ -135,12 +117,12 @@ const Footer = () => {
       id="footer"
       className="footer bg-[#9401fc] text-white relative flex min-h-0 md:min-h-[min(100dvh,1250px)] flex-col overflow-hidden pt-12 md:pt-28"
     >
-      <div className="mx-auto flex w-full max-w-page flex-1 flex-col px-6">
+      <div className="mx-auto flex w-full max-w-page flex-1 flex-col px-3 md:px-5">
         <div className="grid min-h-50 grid-cols-1 gap-16 text-[12px] md:grid-cols-4 md:gap-8">
-          <div className="flex flex-col gap-16 md:col-span-4">
+          <div className="flex flex-col gap-8 md:gap-16 md:col-span-4">
             <h1 className="text-[28px] sm:text-4xl sm:max-w-md md:text-[50px] md:max-w-lg leading-[0.9] tracking-[-0.02em] font-bold">
-              <TransitionLink href="/contact" className="footer-cta">
-                <Copy>
+              <RevealButton className="-mb-3 pb-3" delay={0.2}>
+                <TransitionLink href="/contact" className="footer-cta">
                   <span className="footer-cta-text">
                     Let&apos;s work on something{" "}
                     <span className="inline-block whitespace-nowrap">
@@ -152,8 +134,8 @@ const Footer = () => {
                       />
                     </span>
                   </span>
-                </Copy>
-              </TransitionLink>
+                </TransitionLink>
+              </RevealButton>
             </h1>
 
             <motion.div
@@ -167,7 +149,7 @@ const Footer = () => {
               }}
             />
 
-            <div className="grid grid-cols-1 gap-12 pt-10 text-lg md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-12 pt-0 md:pt-10 text-lg md:grid-cols-2">
               <div className="footer-section md:col-start-2">
                 <div className="grid grid-cols-3">
                   {sitemapColumns.map((column, i) => (
@@ -181,31 +163,24 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-16 md:mt-auto pt-8 md:pt-16 flex flex-col w-full overflow-visible">
+        <div className="@container mt-0 md:mt-auto pt-8 md:pt-16 flex flex-col w-full overflow-visible">
           {/* Navigation and socials */}
-          <div className="flex flex-col gap-5 mb-4 md:flex-row md:justify-between md:items-center">
-            <motion.button
-              type="button"
-              initial={{ y: reduceMotion ? 0 : "110%" }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{
-                duration: reduceMotion ? 0 : 0.9,
-                delay: reduceMotion ? 0 : 0.6,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              onClick={scrollToTop}
-              className="hidden sm:flex items-center gap-3 w-fit cursor-pointer text-sm md:text-lg"
-            >
-              Scroll back to top
-              <ChevronsUp className="w-4 h-4" strokeWidth={1.5} />
-            </motion.button>
+          <div className="flex flex-col gap-5 mb-2 md:flex-row md:justify-between md:items-center">
+            <RevealButton delay={0.3} className="block">
+              <button
+                type="button"
+                onClick={scrollToTop}
+                className="flex w-fit cursor-pointer items-center gap-3 text-sm md:text-lg"
+              >
+                Scroll back to top
+                <ChevronsUp className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+            </RevealButton>
 
             <div className="flex items-center gap-6 text-sm md:text-lg">
               {socialLinks.map(({ label, href }) => (
-                <Copy key={label} delay={0.4}>
+                <RevealButton key={label} delay={0.4}>
                   <a
-                    key={label}
                     href={href}
                     target="_blank"
                     rel="noreferrer"
@@ -213,7 +188,7 @@ const Footer = () => {
                   >
                     {label}
                   </a>
-                </Copy>
+                </RevealButton>
               ))}
             </div>
           </div>
@@ -222,7 +197,7 @@ const Footer = () => {
           <h1
             ref={wordmarkRef}
             aria-hidden="true"
-            className="footer-wordmark w-full text-center overflow-hidden"
+            className="footer-wordmark overflow-hidden"
           >
             <span ref={wordmarkTextRef} className="inline-block">
               C<span className="footer-wordmark-flip mr-[-0.02em]">r</span>
@@ -232,10 +207,10 @@ const Footer = () => {
           </h1>
 
           {/* Copyright */}
-          <div className="flex justify-end mb-4 text-sm md:text-lg">
-            <Copy delay={0.5} animateOnScroll={false}>
+          <div className="flex justify-end my-2 md:my-0 md:mb-2 text-sm md:text-lg">
+            <RevealButton delay={0.5}>
               <span>2026 &copy; Cray Creative. All rights reserved.</span>
-            </Copy>
+            </RevealButton>
           </div>
         </div>
       </div>
