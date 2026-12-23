@@ -2,32 +2,33 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useFormspree } from "@/app/(marketing)/hooks/use-formspree";
+import { useValidation } from "@/app/(marketing)/hooks/use-validation";
+import { waitlistSchema } from "@/app/(marketing)/schemas/form-schemas";
+import FormSuccess from "@/app/(marketing)/components/shared/form-success";
 
 const WaitlistForm = () => {
   const { status, errorMessage, handleSubmit } = useFormspree();
+  const { errors, validate, clearError } = useValidation(waitlistSchema);
 
   return (
     <AnimatePresence mode="wait">
       {status === "success" ? (
-        <motion.div
+        <FormSuccess
           key="success"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.4 }}
-          className="mt-4 flex w-full max-w-2xl flex-col gap-2"
-          role="status"
+          className="mt-4 min-h-14 gap-2"
+          iconClassName="h-5 w-5 sm:h-8 sm:w-8 md:h-7 md:w-7"
+          textClassName="text-[clamp(14px,3vw,1.125rem)] tracking-wide text-foreground"
         >
-          <p className="text-lg font-medium">You&apos;re on the list.</p>
-          <p className="text-sm text-foreground/50">
-            We&apos;ve received your email. We&apos;ll let you know when we
-            launch.
-          </p>
-        </motion.div>
+          You&apos;re on the list. We&apos;ll be in touch.
+        </FormSuccess>
       ) : (
         <motion.form
           key="form"
-          onSubmit={handleSubmit}
+          noValidate
+          onSubmit={(event) => {
+            if (validate(event)) handleSubmit(event);
+          }}
+          onInput={clearError}
           action="https://formspree.io/f/xkjbpgzo"
           method="POST"
           initial={{ opacity: 0 }}
@@ -44,6 +45,8 @@ const WaitlistForm = () => {
                 required
                 autoComplete="email"
                 placeholder="Your email"
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "waitlist-error" : undefined}
                 className="w-full bg-transparent pb-3 pt-2 text-center text-lg outline-none placeholder:text-foreground/35 sm:text-left"
               />
             </label>
@@ -57,8 +60,18 @@ const WaitlistForm = () => {
             </button>
           </div>
 
+          {errors.email && (
+            <p
+              id="waitlist-error"
+              role="alert"
+              className="text-sm text-red-500"
+            >
+              {errors.email}
+            </p>
+          )}
+
           {status === "error" && (
-            <p className="text-sm text-red-500" role="alert">
+            <p className="mt-4 text-lg text-red-500" role="alert">
               {errorMessage}
             </p>
           )}

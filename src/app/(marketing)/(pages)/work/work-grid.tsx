@@ -42,7 +42,7 @@ const WorkGrid = ({ works }: { works: Work[] }) => {
   return (
     <div
       id="work-grid"
-      className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-5"
+      className="grid grid-cols-2 gap-x-3 gap-y-10 scroll-mt-5 md:grid-cols-3 md:gap-x-5"
     >
       {works.map((work, index) => (
         <motion.div

@@ -15,7 +15,7 @@ const ConditionalFooter = () => {
 
   if (!showFooter) return null;
 
-  return <Footer />;
+  return <Footer key={pathname} />;
 };
 
 export default ConditionalFooter;

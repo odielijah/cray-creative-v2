@@ -151,7 +151,7 @@ const CategoryFilter = ({
                           type="button"
                           aria-pressed={isActive}
                           className={`cursor-pointer transition-colors duration-300 motion-reduce:transition-none ${
-                            isActive ? "underline" : "text-foreground/20"
+                            isActive ? "underline" : "text-foreground/20 hover:text-foreground"
                           }`}
                           onClick={() => onSelect(category)}
                         >

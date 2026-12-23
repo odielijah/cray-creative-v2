@@ -201,8 +201,8 @@ const Footer = () => {
           >
             <span ref={wordmarkTextRef} className="inline-block">
               C<span className="footer-wordmark-flip mr-[-0.02em]">r</span>
-              ay Creativ
-              <span className="footer-wordmark-flip ml-[0.02em]">e</span>
+              ay Cr<span className="mr-[0.01em]">e</span>ativ
+              <span className="footer-wordmark-flip ml-[0.01em]">e</span>
             </span>
           </h1>
 

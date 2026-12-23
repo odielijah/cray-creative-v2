@@ -36,13 +36,13 @@ const WorkDetail = async ({ params }: Props) => {
       <RevealButton>
         <TransitionLink
           href="/work"
-          className="group inline-flex items-center gap-2 text-lg tracking-wide text-foreground/50"
+          className="group inline-flex items-center gap-2 text-lg tracking-wide text-foreground"
         >
           <ArrowLeft
-            className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-x-1 motion-reduce:transition-none"
+            className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-x-0.5 motion-reduce:transition-none"
             strokeWidth={2}
           />
-          Back
+          Back to projects
         </TransitionLink>
       </RevealButton>
 
@@ -136,7 +136,7 @@ const WorkDetail = async ({ params }: Props) => {
               <h2>Credits</h2>
             </Copy>
 
-            <ul className="mt-6 flex flex-col gap-1.5">
+            <ul className="-mx-3 mt-8 border-t border-foreground/20 md:-mx-5">
               {work.credits.map(({ role, name }, i) => (
                 <li key={`${role}-${name}`}>
                   <Copy delay={i * 0.08}>

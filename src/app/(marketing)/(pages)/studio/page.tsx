@@ -15,12 +15,14 @@ export const metadata = {
 
 const Studio = () => {
   return (
-    <div className="flex flex-col gap-24 overflow-x-clip pb-15 md:pb-40 md:gap-40">
+    <div className="mx-[calc(50%-50vw)] flex flex-col gap-24 overflow-x-clip px-[calc(50vw-50%)] pb-15 md:gap-40 md:pb-40">
       <section>
         <div className="mx-auto mb-12 flex w-full max-w-page flex-col gap-8 md:mb-20 md:flex-row md:items-end md:justify-between">
           <h1 className="header-text flex shrink-0 flex-col translate-y-[0.08em] text-[clamp(4.5rem,24vw,14rem)]">
             <Copy>
-              <span>The</span>
+              <span>
+                Th<span className="letter-flip">e</span>
+              </span>
               <span>Studio</span>
             </Copy>
           </h1>
@@ -47,7 +49,9 @@ const Studio = () => {
       <section className="mx-auto w-full max-w-page">
         <h2 className="max-w-[9em] font-heading text-[clamp(3.5rem,8vw,9rem)] leading-[0.82] tracking-[-0.02em]">
           <ScrollRevealText>
-            We got tired of safe work, so we stopped making it.
+            We got tir<span className="letter-flip">e</span>d of safe wo
+            <span className="letter-flip">r</span>k, so we stopped maki
+            <span className="letter-flip">n</span>g it.
           </ScrollRevealText>
         </h2>
 
@@ -80,7 +84,10 @@ const Studio = () => {
 
       <TeamWeb team={team}>
         <span>A small team,</span>
-        <span>a shared obsession</span>
+        <span>
+          a sha<span className="letter-flip">r</span>ed obse
+          <span className="letter-flip">ss</span>io<span className="letter-flip">n</span>
+        </span>
       </TeamWeb>
     </div>
   );

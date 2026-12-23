@@ -3,6 +3,9 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import { useFormspree } from "@/app/(marketing)/hooks/use-formspree";
+import { useValidation } from "@/app/(marketing)/hooks/use-validation";
+import { contactSchema } from "@/app/(marketing)/schemas/form-schemas";
+import FormSuccess from "@/app/(marketing)/components/shared/form-success";
 
 const FORM_ACTION = "https://formspree.io/f/xdezpkdp";
 
@@ -12,7 +15,7 @@ const INPUTS = [
 ];
 
 const fieldClass =
-  "w-full border-b border-foreground/30 bg-transparent pb-3 pt-2 text-lg outline-none transition-colors placeholder:text-foreground/35 focus:border-foreground";
+  "w-full border-b border-foreground/30 bg-transparent pb-3 pt-2 text-lg outline-none transition-[border-color] placeholder:text-foreground/35 focus:border-foreground aria-invalid:border-red-500";
 
 const formVariants = {
   hidden: {},
@@ -33,36 +36,31 @@ const fade = {
   visible: { opacity: 1 },
 };
 
-const SuccessMessage = () => (
-  <motion.div
-    key="success"
-    initial={{ opacity: 0, y: 12 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -8 }}
-    transition={{ duration: 0.4 }}
-    className="flex flex-col gap-3"
-    role="status"
-  >
-    <p className="text-xl font-medium">Message received.</p>
-    <p className="text-foreground/50">
-      Thanks for reaching out. We&apos;ll get back to you as soon as possible.
+const FieldError = ({ name, message }: { name: string; message?: string }) =>
+  message ? (
+    <p id={`${name}-error`} role="alert" className="mt-2 text-sm text-red-500">
+      {message}
     </p>
-  </motion.div>
-);
+  ) : null;
 
 const ContactForm = () => {
   const { status, errorMessage, handleSubmit } = useFormspree();
+  const { errors, validate, clearError } = useValidation(contactSchema);
   const itemVariants = useReducedMotion() ? fade : fadeUp;
   const isSubmitting = status === "submitting";
 
   return (
     <AnimatePresence mode="wait">
       {status === "success" ? (
-        <SuccessMessage key="success" />
+        <FormSuccess key="success">Message received.</FormSuccess>
       ) : (
         <motion.form
           key="form"
-          onSubmit={handleSubmit}
+          noValidate
+          onSubmit={(event) => {
+            if (validate(event)) handleSubmit(event);
+          }}
+          onInput={clearError}
           action={FORM_ACTION}
           method="POST"
           variants={formVariants}
@@ -79,9 +77,12 @@ const ContactForm = () => {
                 autoComplete={name}
                 placeholder={placeholder}
                 aria-label={placeholder}
+                aria-invalid={Boolean(errors[name])}
+                aria-describedby={errors[name] ? `${name}-error` : undefined}
                 className={fieldClass}
                 required
               />
+              <FieldError name={name} message={errors[name]} />
             </motion.div>
           ))}
 
@@ -92,9 +93,12 @@ const ContactForm = () => {
               rows={1}
               placeholder="What's your project about?"
               aria-label="Message"
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? "message-error" : undefined}
               className={`${fieldClass} resize-none`}
               required
             />
+            <FieldError name="message" message={errors.message} />
           </motion.div>
 
           {status === "error" && (

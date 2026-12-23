@@ -2,6 +2,36 @@
 @import "tailwindcss";
 
 :root {
+  --brand: #ff4d00;
+}
+
+@layer base {
+  ::selection {
+    background-color: var(--brand);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--brand);
+    outline-offset: 4px;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--background, #fff) inset !important;
+    -webkit-text-fill-color: var(--foreground, #000) !important;
+    caret-color: var(--foreground, #000);
+  }
+}
+
+:root {
   --background: #ffffff;
   --foreground: #000000;
 }
@@ -64,6 +94,10 @@ body {
 
   .header-text-alt {
     @apply uppercase font-heading-alt text-7xl leading-[0.8] md:text-[14rem];
+  }
+
+  .letter-flip {
+    @apply inline-block -scale-x-100 tracking-normal mr-[-0.02em];
   }
 
   /* Footer */

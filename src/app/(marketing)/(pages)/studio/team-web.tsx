@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { ReactNode, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 
 export type TeamMember = {
   name: string;
-  role: string;
+  role: ReactNode;
   src: string;
   /** Background colour of the avatar circle. */
   color: string;
@@ -129,9 +129,17 @@ const TeamWeb = ({
                 }
               >
                 <div
-                  title={person.name}
-                  className="flex items-center gap-[0.5em] whitespace-nowrap rounded-full border border-foreground bg-background p-[0.3em] pr-[0.8em] font-heading text-base md:text-[clamp(1.25rem,2.6cqw,2.75rem)] uppercase leading-none transition-transform duration-200 ease-out hover:scale-106 motion-reduce:transition-none"
+                  tabIndex={0}
+                  className="group relative flex items-center gap-[0.5em] whitespace-nowrap rounded-full border border-foreground bg-background p-[0.3em] pr-[0.8em] font-heading text-base md:text-[clamp(1.25rem,2.6cqw,2.75rem)] uppercase leading-none transition-transform duration-200 ease-out hover:scale-106 motion-reduce:transition-none"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-full z-20 mt-3 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-full border border-foreground/15 bg-foreground px-4 py-2 font-sans text-xs font-medium normal-case tracking-wide text-background opacity-0 scale-95 shadow-lg shadow-black/10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                  >
+                    <span className="mr-2 inline-block size-1.5 rounded-full bg-background/60 align-middle" />
+                    {person.name}
+                  </span>
+
                   <span
                     className="relative block size-[1.6em] shrink-0 overflow-hidden rounded-full"
                     style={{ backgroundColor: person.color }}

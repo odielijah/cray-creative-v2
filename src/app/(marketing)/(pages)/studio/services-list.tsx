@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, ReactNode, useState } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -12,6 +12,7 @@ import {
 
 export type Service = {
   name: string;
+  display?: ReactNode;
   description: string;
   image: string;
 };
@@ -95,7 +96,7 @@ const ServicesList = ({ services }: ServicesListProps) => {
               }
               setActive(index);
             }}
-            className="group relative px-4 py-6 md:px-5 transition-colors duration-200 data-[active=true]:bg-foreground data-[active=true]:text-background"
+            className="group relative px-4 py-6 md:px-6 transition-colors duration-200 data-[active=true]:bg-foreground data-[active=true]:text-background"
           >
             {/* Bottom divider, drawn in from the left */}
             <motion.span
@@ -118,7 +119,7 @@ const ServicesList = ({ services }: ServicesListProps) => {
                   variants={titleVariants}
                   className="font-heading text-5xl uppercase leading-[0.85] md:text-8xl"
                 >
-                  {service.name}
+                  {service.display ?? service.name}
                 </motion.h2>
               </div>
 

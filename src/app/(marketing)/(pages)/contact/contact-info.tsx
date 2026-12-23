@@ -14,7 +14,7 @@ const SOCIALS = [
 export const ContactHeading = () => (
   <Copy animateOnScroll={false}>
     <h1 className="header-text mb-10 translate-y-[-0.04em] whitespace-nowrap text-[clamp(4.5rem,27vw,24rem)] md:mb-20">
-      say hello.
+      say h<span className="letter-flip">e</span>llo.
     </h1>
   </Copy>
 );
