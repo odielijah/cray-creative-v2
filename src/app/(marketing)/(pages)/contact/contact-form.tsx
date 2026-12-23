@@ -68,6 +68,14 @@ const ContactForm = () => {
           animate="visible"
           className="flex flex-col gap-8 text-foreground"
         >
+          <input
+            type="text"
+            name="_gotcha"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           {INPUTS.map(({ name, type, placeholder }) => (
             <motion.div key={name} variants={itemVariants}>
               <input

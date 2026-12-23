@@ -36,6 +36,14 @@ const WaitlistForm = () => {
           exit={{ opacity: 0 }}
           className="mt-4 flex w-full max-w-2xl flex-col gap-3"
         >
+          <input
+            type="text"
+            name="_gotcha"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:border-b sm:border-foreground/30 sm:transition-colors sm:focus-within:border-foreground">
             <label className="w-full border-b border-foreground/30 transition-colors focus-within:border-foreground sm:flex-1 sm:border-0">
               <span className="sr-only">Email</span>
