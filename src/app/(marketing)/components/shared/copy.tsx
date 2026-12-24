@@ -1,11 +1,11 @@
 "use client";
-import React, { useRef, ReactNode } from "react";
+import React, { useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(SplitText, ScrollTrigger);
+gsap.registerPlugin(useGSAP, SplitText, ScrollTrigger);
 
 interface CopyProps {
   children: ReactNode;
@@ -19,86 +19,80 @@ export default function Copy({
   delay = 0,
 }: CopyProps) {
   const containerRef = useRef<HTMLElement>(null);
-  const elementRef = useRef<HTMLElement[]>([]);
-  const splitRef = useRef<SplitText[]>([]);
-  const lines = useRef<Element[]>([]);
 
   useGSAP(
-    () => {
-      if (!containerRef.current) return;
+    (_, contextSafe) => {
+      const container = containerRef.current;
+      if (!container || !contextSafe) return;
 
-      splitRef.current = [];
-      elementRef.current = [];
-      lines.current = [];
+      const elements = container.hasAttribute("data-copy-wrapper")
+        ? (Array.from(container.children) as HTMLElement[])
+        : [container];
 
-      let elements: HTMLElement[] = [];
-      if (containerRef.current.hasAttribute("data-copy-wrapper")) {
-        elements = Array.from(containerRef.current.children) as HTMLElement[];
-      } else {
-        elements = [containerRef.current];
-      }
+      let split: SplitText | undefined;
+      let cancelled = false;
 
-      elements.forEach((element) => {
-        elementRef.current.push(element);
+      // Hide the text until it has been split, so it doesn't flash.
+      gsap.set(elements, { autoAlpha: 0 });
 
-        const split = SplitText.create(element, {
+      const init = contextSafe(() => {
+        if (cancelled) return;
+
+        const indents = elements.map(
+          (el) => window.getComputedStyle(el).textIndent,
+        );
+
+        split = SplitText.create(elements, {
           type: "lines",
           mask: "lines",
           linesClass: "line++",
-        });
+          // Split again if the width or fonts change.
+          autoSplit: true,
+          onRevert: () => {
+            elements.forEach((el) => (el.style.textIndent = ""));
+          },
+          onSplit: (self) => {
+            self.masks.forEach((mask) => {
+              (mask as HTMLElement).style.overflowClipMargin = "0.15em";
+            });
 
-        split.masks?.forEach((mask) => {
-          (mask as HTMLElement).style.overflowClipMargin = "0.15em";
-        });
-        splitRef.current.push(split);
+            elements.forEach((el, i) => {
+              if (indents[i] === "0px") return;
+              const first = self.lines.find((line) => el.contains(line));
+              if (!first) return;
+              (first as HTMLElement).style.paddingLeft = indents[i];
+              el.style.textIndent = "0";
+            });
 
-        const computedStyle = window.getComputedStyle(element);
-        const textIndent = computedStyle.textIndent;
+            gsap.set(elements, { autoAlpha: 1 });
 
-        if (textIndent && textIndent !== "0px") {
-          if (split.lines.length > 0) {
-            (split.lines[0] as HTMLElement).style.paddingLeft = textIndent;
-          }
-          element.style.textIndent = "0";
-        }
-
-        lines.current.push(...split.lines);
-      });
-
-      gsap.set(lines.current, { y: "100%" });
-
-      const animationProps = {
-        y: "0%",
-        duration: 1,
-        stagger: 0.1,
-        ease: "power4.out",
-        delay: delay,
-      };
-
-      if (animateOnScroll) {
-        gsap.to(lines.current, {
-          ...animationProps,
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top 75%",
-            once: true,
+            // Returning the tween lets SplitText keep its progress on re-split.
+            return gsap.from(self.lines, {
+              yPercent: 100,
+              duration: 1,
+              stagger: 0.1,
+              ease: "power4.out",
+              delay,
+              scrollTrigger: animateOnScroll
+                ? { trigger: container, start: "top 75%", once: true }
+                : undefined,
+            });
           },
         });
-      } else {
-        gsap.to(lines.current, animationProps);
-      }
+      });
+
+      // Wait for web fonts so the line breaks are measured correctly.
+      document.fonts.ready.then(init);
 
       return () => {
-        splitRef.current.forEach((split) => {
-          if (split) {
-            split.revert();
-          }
-        });
+        cancelled = true;
+        split?.revert();
       };
     },
     {
       scope: containerRef,
       dependencies: [animateOnScroll, delay],
+      revertOnUpdate: true,
     },
   );
 
