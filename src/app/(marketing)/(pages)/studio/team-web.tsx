@@ -1,8 +1,13 @@
 "use client";
 
-import { ReactNode, useRef, type CSSProperties } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(useGSAP, DrawSVGPlugin, ScrollTrigger);
 
 export type TeamMember = {
   name: string;
@@ -41,6 +46,11 @@ const MOBILE_PATH =
 
 const DRAW_DURATION = 3.5;
 
+// How far (px) each layer drifts when the cursor reaches the edge of the
+// section. Different values give the sense of depth. Raise them for more.
+const PILL_DEPTHS = [22, 14, 26, 16, 24, 18];
+const LINE_DEPTH = 10;
+
 const TeamWeb = ({
   team,
   children,
@@ -50,9 +60,79 @@ const TeamWeb = ({
   children: React.ReactNode;
 }) => {
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.35 });
-  const reduceMotion = useReducedMotion();
-  const show = inView || reduceMotion;
+
+  useGSAP(
+    () => {
+      const section = ref.current;
+      if (!section) return;
+      const q = gsap.utils.selector(section);
+      const mm = gsap.matchMedia();
+
+      // Draw the line and pop the pills in when the section scrolls into view.
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: section, start: "35% bottom", once: true },
+        });
+
+        tl.set(q("[data-line]"), { opacity: 1 }, 0).fromTo(
+          q("[data-line]"),
+          { drawSVG: "0%" },
+          { drawSVG: "100%", duration: DRAW_DURATION, ease: "power1.inOut" },
+          0,
+        );
+
+        q("[data-pill]").forEach((pill, i) => {
+          tl.fromTo(
+            pill,
+            { scale: 0, autoAlpha: 0 },
+            { scale: 1, autoAlpha: 1, duration: 0.6, ease: "back.out(1.7)" },
+            // Pop in roughly as the line reaches the pill.
+            (i / team.length) * DRAW_DURATION * 0.8,
+          );
+        });
+      });
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(q("[data-line], [data-pill]"), { opacity: 1 });
+      });
+
+      // Drift towards the cursor (mouse or trackpad only).
+      mm.add(
+        "(pointer: fine) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const layers = q("[data-depth]").map((el: HTMLElement) => ({
+            depth: Number(el.dataset.depth),
+            x: gsap.quickTo(el, "x", { duration: 0.8, ease: "power3" }),
+            y: gsap.quickTo(el, "y", { duration: 0.8, ease: "power3" }),
+          }));
+
+          // px and py run from -1 to 1, with 0 at the centre of the section.
+          const moveTo = (px: number, py: number) =>
+            layers.forEach(({ depth, x, y }) => {
+              x(px * depth);
+              y(py * depth);
+            });
+
+          const onMove = (e: PointerEvent) => {
+            const r = section.getBoundingClientRect();
+            moveTo(
+              ((e.clientX - r.left) / r.width) * 2 - 1,
+              ((e.clientY - r.top) / r.height) * 2 - 1,
+            );
+          };
+          const onLeave = () => moveTo(0, 0);
+
+          section.addEventListener("pointermove", onMove);
+          section.addEventListener("pointerleave", onLeave);
+          return () => {
+            section.removeEventListener("pointermove", onMove);
+            section.removeEventListener("pointerleave", onLeave);
+          };
+        },
+      );
+    },
+    { scope: ref, dependencies: [team.length], revertOnUpdate: true },
+  );
 
   const line = (
     d: string,
@@ -60,28 +140,26 @@ const TeamWeb = ({
     strokeWidth: number,
     className: string,
   ) => (
-    <svg
-      viewBox={viewBox}
-      fill="none"
-      aria-hidden
-      className={`pointer-events-none absolute inset-0 size-full overflow-visible ${className}`}
+    <div
+      data-depth={LINE_DEPTH}
+      className={`pointer-events-none absolute inset-0 ${className}`}
     >
-      <motion.path
-        d={d}
-        stroke="currentColor"
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        initial={{ pathLength: 0, opacity: 0 }}
-        animate={show ? { pathLength: 1, opacity: 1 } : undefined}
-        transition={{
-          pathLength: {
-            duration: reduceMotion ? 0 : DRAW_DURATION,
-            ease: "easeInOut",
-          },
-          opacity: { duration: 0.01 },
-        }}
-      />
-    </svg>
+      <svg
+        viewBox={viewBox}
+        fill="none"
+        aria-hidden
+        className="absolute inset-0 size-full overflow-visible"
+      >
+        <path
+          data-line
+          d={d}
+          stroke="currentColor"
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          className="opacity-0"
+        />
+      </svg>
+    </div>
   );
 
   return (
@@ -113,48 +191,36 @@ const TeamWeb = ({
               }
               className="absolute left-(--mx) top-(--my) -translate-x-1/2 -translate-y-1/2 md:left-(--x) md:top-(--y)"
             >
-              <motion.div
-                initial={{ scale: 0, opacity: 0 }}
-                animate={show ? { scale: 1, opacity: 1 } : undefined}
-                transition={
-                  reduceMotion
-                    ? { duration: 0 }
-                    : {
-                        type: "spring",
-                        stiffness: 260,
-                        damping: 18,
-                        // Pop in roughly as the line reaches the pill.
-                        delay: (i / team.length) * DRAW_DURATION * 0.8,
-                      }
-                }
-              >
-                <div
-                  tabIndex={0}
-                  className="group relative flex items-center gap-[0.5em] whitespace-nowrap rounded-full border border-foreground bg-background p-[0.3em] pr-[0.8em] font-heading text-base md:text-[clamp(1.25rem,2.6cqw,2.75rem)] uppercase leading-none transition-transform duration-200 ease-out hover:scale-106 motion-reduce:transition-none"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-1/2 top-full z-20 mt-3 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-full border border-foreground/15 bg-foreground px-4 py-2 font-sans text-xs font-medium normal-case tracking-wide text-background opacity-0 scale-95 shadow-lg shadow-black/10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+              <div data-depth={PILL_DEPTHS[i % PILL_DEPTHS.length]}>
+                <div data-pill className="opacity-0">
+                  <div
+                    tabIndex={0}
+                    className="group relative flex items-center gap-[0.5em] whitespace-nowrap rounded-full border border-foreground bg-background p-[0.3em] pr-[0.8em] font-heading text-base md:text-[clamp(1.25rem,2.6cqw,2.75rem)] uppercase leading-none transition-transform duration-200 ease-out hover:scale-106 motion-reduce:transition-none"
                   >
-                    <span className="mr-2 inline-block size-1.5 rounded-full bg-background/60 align-middle" />
-                    {person.name}
-                  </span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-1/2 top-full z-20 mt-3 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-full border border-foreground/15 bg-foreground px-4 py-2 font-sans text-xs font-medium normal-case tracking-wide text-background opacity-0 scale-95 shadow-lg shadow-black/10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                    >
+                      <span className="mr-2 inline-block size-1.5 rounded-full bg-background/60 align-middle" />
+                      {person.name}
+                    </span>
 
-                  <span
-                    className="relative block size-[1.6em] shrink-0 overflow-hidden rounded-full"
-                    style={{ backgroundColor: person.color }}
-                  >
-                    <Image
-                      src={person.src}
-                      alt={person.name}
-                      fill
-                      sizes="80px"
-                      className="object-contain p-[12%]"
-                    />
-                  </span>
-                  <span className="translate-y-[0.06em]">{person.role}</span>
+                    <span
+                      className="relative block size-[1.6em] shrink-0 overflow-hidden rounded-full"
+                      style={{ backgroundColor: person.color }}
+                    >
+                      <Image
+                        src={person.src}
+                        alt={person.name}
+                        fill
+                        sizes="80px"
+                        className="object-contain p-[12%]"
+                      />
+                    </span>
+                    <span className="translate-y-[0.06em]">{person.role}</span>
+                  </div>
                 </div>
-              </motion.div>
+              </div>
             </li>
           );
         })}

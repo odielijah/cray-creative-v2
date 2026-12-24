@@ -8,7 +8,7 @@ import CountUp from "@/app/(marketing)/components/shared/count-up";
 import ScrollRevealText from "../../components/shared/scroll-reveal-text";
 
 export const metadata = {
-  title: "Studio — Cray Creative",
+  title: "Studio",
   description:
     "Meet Cray Creative, a small independent studio for branding, design, photography and film.",
 };

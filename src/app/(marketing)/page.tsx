@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Cray Creative — Craft creation",
+  title: "Home",
   description:
     "Cray Creative is a creative studio. Explore our work, studio and merch.",
 };

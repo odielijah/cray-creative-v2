@@ -2,7 +2,7 @@ import StatusPage from "@/app/(marketing)/components/shared/status-page";
 import WaitlistForm from "@/app/(marketing)/(pages)/coming-soon/waitlist-form";
 
 export const metadata = {
-  title: "Coming soon — Cray Creative",
+  title: "Coming soon",
 };
 
 const ComingSoon = () => {

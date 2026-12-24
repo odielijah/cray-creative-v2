@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import MerchGrid from "./merch-grid";
 
 export const metadata: Metadata = {
-  title: "Merch — Cray Creative",
+  title: "Merch",
   description:
     "Shop Cray Creative merch: tees, hoodies, caps, totes, prints and more.",
 };

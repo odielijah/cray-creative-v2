@@ -40,6 +40,8 @@ const google_sans = Google_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal"],
+  adjustFontFallback: false,
+  fallback: ["system-ui", "Arial", "sans-serif"],
 });
 
 export const metadata: Metadata = {
