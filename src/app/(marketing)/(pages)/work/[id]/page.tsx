@@ -109,7 +109,7 @@ const WorkDetail = async ({ params }: Props) => {
         </div>
       </div>
 
-      <div className="mt-24 grid gap-6 md:mt-32 md:grid-cols-2">
+      <div className="mt-15 grid gap-6 md:mt-32 md:grid-cols-2">
         {pair.map((item, i) => (
           <RevealImage
             key={item.id}
