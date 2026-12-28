@@ -136,7 +136,7 @@ const WorkDetail = async ({ params }: Props) => {
               <h2>Credits</h2>
             </Copy>
 
-            <ul className="-mx-3 mt-8 border-t border-foreground/20 md:-mx-5">
+            <ul className="mt-2">
               {work.credits.map(({ role, name }, i) => (
                 <li key={`${role}-${name}`}>
                   <Copy delay={i * 0.08}>

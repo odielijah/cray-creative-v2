@@ -17,7 +17,7 @@ import { usePageTransition } from "@/app/(marketing)/components/providers/page-t
 
 // Limited by screen width AND height, so short phones
 // don't push the cards into the heading.
-const SLIDE_WIDTH = "!w-[min(74vw,42svh)]";
+const SLIDE_WIDTH = "!w-[min(68vw,36svh)]";
 const SPACE_BETWEEN = 12;
 
 gsap.registerPlugin(CustomEase);
@@ -111,7 +111,7 @@ export default function MobileSlider() {
 
       {/* Caption for the centred project */}
       <div className="mt-4 flex items-center justify-between gap-4 px-5 text-black">
-        <p className="truncate text-xl font-medium" aria-live="polite">
+        <p className="truncate text-base font-medium" aria-live="polite">
           {slideTitle(activeIndex + 1)}
         </p>
         <p className="shrink-0 text-sm tabular-nums text-black/50">

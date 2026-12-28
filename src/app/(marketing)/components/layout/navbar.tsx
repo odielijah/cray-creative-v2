@@ -55,6 +55,7 @@ export function RightLinks() {
     </div>
   );
 }
+
 const MobileMenu = ({ onClose }: { onClose: () => void }) => {
   const pathname = usePathname();
 
@@ -149,23 +150,31 @@ export default function Navbar() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             className="pointer-events-auto relative h-7 w-7 md:hidden"
           >
-            {[
-              menuOpen
-                ? "left-[14px] h-[1.5px] w-[22px] rotate-45"
-                : "left-[5px] h-[5px] w-[5px]",
-              menuOpen
-                ? "left-[14px] h-0 w-0 opacity-0"
-                : "left-[14px] h-[5px] w-[5px]",
-              menuOpen
-                ? "left-[14px] h-[1.5px] w-[22px] -rotate-45"
-                : "left-[23px] h-[5px] w-[5px]",
-            ].map((state, index) => (
-              <span
-                key={index}
-                aria-hidden="true"
-                className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${state}`}
-              />
-            ))}
+            {/* The three dots */}
+            <span
+              aria-hidden="true"
+              className={`absolute inset-0 flex items-center justify-center gap-1 transition duration-300 motion-reduce:transition-none ${menuOpen ? "scale-50 opacity-0" : ""}`}
+            >
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  className="size-1.25 shrink-0 rounded-full bg-current"
+                />
+              ))}
+            </span>
+
+            {/* The X */}
+            <span
+              aria-hidden="true"
+              className={`absolute inset-0 transition duration-300 motion-reduce:transition-none ${menuOpen ? "" : "-rotate-90 scale-50 opacity-0"}`}
+            >
+              {["rotate-45", "-rotate-45"].map((angle) => (
+                <span
+                  key={angle}
+                  className={`absolute left-1/2 top-1/2 h-[1.5px] w-5.5 -translate-x-1/2 -translate-y-1/2 bg-current ${angle}`}
+                />
+              ))}
+            </span>
           </button>
         </nav>
       </header>

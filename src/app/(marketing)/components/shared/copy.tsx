@@ -53,7 +53,11 @@ export default function Copy({
           },
           onSplit: (self) => {
             self.masks.forEach((mask) => {
-              (mask as HTMLElement).style.overflowClipMargin = "0.15em";
+              const el = mask as HTMLElement;
+              // Clip 0.15em outside the line box. Unlike overflow-clip-margin,
+              // this works in Safari and doesn't move the layout.
+              el.style.overflow = "visible";
+              el.style.clipPath = "inset(-0.15em)";
             });
 
             elements.forEach((el, i) => {

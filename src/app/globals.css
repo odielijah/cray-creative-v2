@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 :root {
-  --brand: #ff4d00;
+  --brand: #9401fc;
 }
 
 @layer base {

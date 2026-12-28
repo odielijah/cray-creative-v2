@@ -74,7 +74,7 @@ export default function InfiniteSlider() {
     >
       <div className="text-black px-2.5 md:px-4 pt-30 z-50 pointer-events-none">
         <Copy>
-          <h1 className="header-text flex flex-col text-[7rem] md:text-[clamp(9rem,20vw,12.5rem)] leading-[0.8]">
+          <h1 className="header-text flex flex-col text-[clamp(4rem,min(24vw,13svh),7rem)] md:text-[clamp(9rem,20vw,12.5rem)] leading-[0.8]">
             <span>
               K<span className="letter-flip">r</span>aft
             </span>
