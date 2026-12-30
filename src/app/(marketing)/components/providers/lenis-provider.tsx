@@ -7,16 +7,5 @@ export default function LenisProvider({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <ReactLenis
-      root
-      options={{
-        lerp: 0.1,
-        duration: 1.2,
-        smoothWheel: true,
-      }}
-    >
-      {children}
-    </ReactLenis>
-  );
+  return <ReactLenis root>{children}</ReactLenis>;
 }
