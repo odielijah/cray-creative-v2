@@ -139,7 +139,7 @@ const ServicesList = ({ services }: ServicesListProps) => {
         className="pointer-events-none absolute inset-0 z-10 mx-auto hidden max-w-page items-start gap-7 md:grid md:grid-cols-4"
       >
         <motion.div
-          className="w-3/4 max-w-60 justify-self-end md:col-start-3"
+          className="w-4/5 max-w-60 justify-self-end md:col-start-3"
           style={{ y: reduceMotion ? y : smoothY }}
         >
           <motion.div
