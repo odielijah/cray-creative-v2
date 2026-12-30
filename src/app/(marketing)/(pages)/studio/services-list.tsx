@@ -143,7 +143,7 @@ const ServicesList = ({ services }: ServicesListProps) => {
           style={{ y: reduceMotion ? y : smoothY }}
         >
           <motion.div
-            className="relative aspect-3/4 -translate-y-1/2 overflow-hidden bg-foreground/10"
+            className="relative aspect-4/5 -translate-y-1/2 overflow-hidden bg-foreground/10"
             initial={false}
             animate={{
               opacity: active === null ? 0 : 1,
